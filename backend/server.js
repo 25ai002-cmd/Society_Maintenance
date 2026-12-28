@@ -5,6 +5,7 @@ const path = require("path");
 const { Pool } = require("pg");
 const bcryptjs = require("bcryptjs");
 const config = require("./config");
+const { sendOtp } = require("./otp");
 const jwt = require("jsonwebtoken");
 const swaggerUi = require("swagger-ui-express");
 const YAML = require("yamljs");
@@ -3322,18 +3323,12 @@ app.post("/api/request-resident-otp", async (req, res) => {
 
         console.log(`[OTP GENERATED] For ${key}`);
 
-        const twilioClient = config.getTwilioClient();
-
         try {
-            await twilioClient.messages.create({
-                body: `Your new maintenance portal password reset code is: ${otp} For your security, do not share this 6-digit code with anyone,.`,
-                messagingServiceSid: config.twilio.messagingServiceSid,
-                to: `+91${phone}`
-            });
-            console.log(`[Twilio Message Sent] To: +91${phone}`);
+            const provider = await sendOtp(config, { phone, otp });
+            console.log(`[OTP Sent via ${provider}] To: +91${phone}`);
             res.json({ success: true, message: "OTP sent" });
-        } catch (twilioErr) {
-            console.log("Twilio Error (Daily Limit?): ", twilioErr.message);
+        } catch (otpErr) {
+            console.log("OTP send error: ", otpErr.message);
             delete residentOtps[key];
             res.json({
                 success: false,
@@ -3522,18 +3517,12 @@ app.post("/api/admin-verify-identity", async (req, res) => {
         
         console.log(`[ADMIN OTP GENERATED] For ${key}`);
 
-        const twilioClient = config.getTwilioClient();
-
         try {
-            await twilioClient.messages.create({
-                body: `Your admin password reset code is: ${otp}. Do not share this 6-digit code with anyone.`,
-                messagingServiceSid: config.twilio.messagingServiceSid,
-                to: `+91${chairmanPhone}`
-            });
-            console.log(`[Twilio Admin OTP Sent] To: +91${chairmanPhone}`);
+            const provider = await sendOtp(config, { phone: chairmanPhone, otp, label: "admin" });
+            console.log(`[Admin OTP Sent via ${provider}] To: +91${chairmanPhone}`);
             res.json({ success: true, message: "OTP sent to Chairman" });
-        } catch (twilioErr) {
-            console.log("Twilio Error (Admin OTP): ", twilioErr.message);
+        } catch (otpErr) {
+            console.log("Admin OTP send error: ", otpErr.message);
             delete residentOtps[key];
             res.json({
                 success: false,

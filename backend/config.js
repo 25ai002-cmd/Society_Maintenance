@@ -67,7 +67,7 @@ module.exports = {
             return {
                 messages: {
                     create: async (opts) => {
-                        console.log(`[SIMULATED TWILIO SMS] To: ${opts.to}, Body: ${opts.body}`);
+                        console.log(`[SIMULATED TWILIO SMS] To: ${opts.to}`);
                         throw new Error("Twilio credentials not configured. Using console simulation.");
                     }
                 }

@@ -45,6 +45,9 @@ Set these in `backend/.env` locally, or in your host's environment settings in p
 | `JWT_SECRET` | Secret for signing auth tokens (required in production) |
 | `API_KEY` | Key for public data endpoints; must match the key in `frontend/api.js` |
 | `DATABASE_URL` | PostgreSQL connection string — or use `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` |
+| `MSG91_AUTHKEY` + `MSG91_TEMPLATE_ID` | MSG91 OTP API (recommended OTP provider: default template works without your own DLT registration, ~Rs 0.25/OTP, no monthly fee) |
+| `FAST2SMS_API_KEY` + `FAST2SMS_OTP_ID` | Fast2SMS Smart OTP (alternative; Rs 50 free signup credit) |
+| `BREVO_API_KEY` + `OTP_FROM_EMAIL` | Brevo email OTP (free 300 emails/day, used when user email is known) |
 | `TWILIO_ACCOUNT_SID` | Twilio account SID (optional, for OTP SMS) |
 | `TWILIO_AUTH_TOKEN` | Twilio auth token (optional) |
 | `TWILIO_MESSAGING_SERVICE_SID` | Twilio messaging service SID (optional) |
