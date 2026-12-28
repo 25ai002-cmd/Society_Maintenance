@@ -1,14 +1,9 @@
-databases:
-  - name: society-maintenance-db
-    plan: free
-    region: singapore
-
 services:
   - type: web
     name: society-maintenance
     env: node
     plan: free
-    region: singapore
+    region: oregon
     buildCommand: cd backend && npm install
     startCommand: cd backend && node server.js
     envVars:
@@ -19,6 +14,4 @@ services:
       - key: API_KEY
         sync: false
       - key: DATABASE_URL
-        fromDatabase:
-          name: society-maintenance-db
-          property: connectionString
+        sync: false
