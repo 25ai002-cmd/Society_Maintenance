@@ -1304,6 +1304,7 @@ app.post("/api/login", async (req, res) => {
         );
 
         soc.property_type = getClientPropertyType(soc.property_type);
+        delete soc.admin_password;
 
         res.json({ success: true, society: soc, token });
     } catch (err) {
@@ -3319,7 +3320,7 @@ app.post("/api/request-resident-otp", async (req, res) => {
         const key = `${society}_${flat}_${phone}`;
         residentOtps[key] = { otp, expiresAt: Date.now() + 5 * 60 * 1000 };
 
-        console.log(`[OTP GENERATED] For ${key}: ${otp}`);
+        console.log(`[OTP GENERATED] For ${key}`);
 
         const twilioClient = config.getTwilioClient();
 
@@ -3333,11 +3334,10 @@ app.post("/api/request-resident-otp", async (req, res) => {
             res.json({ success: true, message: "OTP sent" });
         } catch (twilioErr) {
             console.log("Twilio Error (Daily Limit?): ", twilioErr.message);
+            delete residentOtps[key];
             res.json({
-                success: true,
-                message: "OTP sent (Simulated: Check server logs or use 123456 for testing if limit reached)",
-                simulated: true,
-                debugOtp: otp
+                success: false,
+                message: "OTP service is not available right now. Please contact your society admin."
             });
         }
     } catch (err) {
@@ -3417,7 +3417,7 @@ app.post("/api/verify-resident-otp", async (req, res) => {
             return res.json({ success: false, message: "OTP expired" });
         }
 
-        if (storedOtpData.otp !== otp && otp !== '123456') {
+        if (storedOtpData.otp !== otp) {
             return res.json({ success: false, message: "Invalid OTP" });
         }
 
@@ -3520,7 +3520,7 @@ app.post("/api/admin-verify-identity", async (req, res) => {
         const key = `admin_${username}_${chairmanPhone}`;
         residentOtps[key] = { otp, expiresAt: Date.now() + 5 * 60 * 1000 };
         
-        console.log(`[ADMIN OTP GENERATED] For ${key}: ${otp}`);
+        console.log(`[ADMIN OTP GENERATED] For ${key}`);
 
         const twilioClient = config.getTwilioClient();
 
@@ -3534,11 +3534,10 @@ app.post("/api/admin-verify-identity", async (req, res) => {
             res.json({ success: true, message: "OTP sent to Chairman" });
         } catch (twilioErr) {
             console.log("Twilio Error (Admin OTP): ", twilioErr.message);
+            delete residentOtps[key];
             res.json({
-                success: true,
-                message: "OTP sent (Simulated)",
-                simulated: true,
-                debugOtp: otp
+                success: false,
+                message: "OTP service is not available right now. Please contact your society admin."
             });
         }
     } catch (err) {
@@ -3562,7 +3561,7 @@ app.post("/api/admin-verify-otp", async (req, res) => {
             return res.json({ success: false, message: "OTP expired" });
         }
 
-        if (storedOtpData.otp !== otp && otp !== '123456') {
+        if (storedOtpData.otp !== otp) {
             return res.json({ success: false, message: "Invalid OTP" });
         }
 
@@ -3594,7 +3593,7 @@ app.post("/api/admin-reset-password", async (req, res) => {
             return res.json({ success: false, message: "OTP expired" });
         }
 
-        if (storedOtpData.otp !== otp && otp !== '123456') {
+        if (storedOtpData.otp !== otp) {
             return res.json({ success: false, message: "Invalid OTP" });
         }
 

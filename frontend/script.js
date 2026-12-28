@@ -4780,15 +4780,7 @@ function rfSendOtp() {
             btn.textContent = 'Send OTP';
             btn.disabled = false;
             if (data.success) {
-                if (data.simulated) {
-                    showToast(data.message, 'info');
-                    // Alert the user with the code for easy testing
-                    setTimeout(() => {
-                        alert(`SIMULATED OTP: ${data.debugOtp}\n(Twilio limit reached for today)`);
-                    }, 500);
-                } else {
-                    showToast("OTP sent successfully to your registered number.", 'success');
-                }
+                showToast("OTP sent successfully to your registered number.", 'success');
                 rfGoToStep(2);
             } else {
                 rfShowErr('rfStep1GeneralErr', data.message || 'Verification failed. Please check your details.');
@@ -4914,13 +4906,8 @@ function afVerifyIdentity() {
             document.getElementById('afChairmanPhone').disabled = true;
             btn.style.display = 'none';
             document.getElementById('afOtpSection').style.display = 'block';
-            if (data.simulated) {
-                afShowErr('afGeneralErr', data.message + " OTP is: " + data.debugOtp);
-                document.getElementById('afGeneralErr').style.color = '#10B981'; // Green success
-            } else {
-                afShowErr('afGeneralErr', data.message); // Not an error, just a message
-                document.getElementById('afGeneralErr').style.color = '#10B981'; // Green success message
-            }
+            afShowErr('afGeneralErr', data.message); // Not an error, just a message
+            document.getElementById('afGeneralErr').style.color = '#10B981'; // Green success message
         } else {
             afShowErr('afUsernameErr', data.message || "Username or Phone not matched");
             afShowErr('afChairmanPhoneErr', data.message || "Username or Phone not matched");
