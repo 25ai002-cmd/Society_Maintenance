@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+*.log
+.vscode/
+*credentials*.csv
+residents_*.csv
+scratch/
+video/
+walkthrough_screenshots/

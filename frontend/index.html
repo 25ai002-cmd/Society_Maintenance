@@ -1,0 +1,2462 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Society Management Pro - Skyline Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- ============================================================
+         LANDING INTERFACE: Property Type Selection (FIRST SCREEN)
+    ============================================================= -->
+    <div id="landingInterface" class="min-h-screen flex items-center justify-center p-6">
+
+        <div class="card-bg p-8 sm:p-10 rounded-[36px] shadow-2xl w-full max-w-xl text-center">
+
+            <!-- Icon & Title -->
+            <div style="
+                width:76px; height:76px;
+                background:linear-gradient(135deg,#8B5E3C,#C08A5B);
+                border-radius:22px;
+                display:flex; align-items:center; justify-content:center;
+                margin:0 auto 20px;
+                box-shadow:0 10px 24px rgba(139,94,60,0.25);
+            ">
+                <span style="font-size:36px;">🏘️</span>
+            </div>
+
+            <h1 style="
+                font-size:42px;
+                font-weight:900;
+                color:#3E2C1C;
+                margin-bottom:10px;
+                letter-spacing:0.5px;
+                line-height:1.15;
+            ">Welcome to<br><span style="color:#8B5E3C;">Society Manager</span></h1>
+
+            <p style="
+                font-size:20px;
+                font-weight:700;
+                color:#7A6855;
+                margin-bottom:30px;
+                margin-top:8px;
+            ">Select your property type to get started</p>
+
+            <!-- Property Type Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+
+                <!-- FLAT Card -->
+                <button onclick="selectPropertyType('flat')" id="flatCard" style="
+                    background: rgba(255,255,255,0.92);
+                    border: 2px solid rgba(139,94,60,0.18);
+                    border-radius:22px;
+                    padding: 24px 10px;
+                    cursor:pointer;
+                    transition: all 0.25s ease;
+                    box-shadow: 0 6px 20px rgba(139,94,60,0.08);
+                    display:flex; flex-direction:column; align-items:center; gap:10px;
+                    position:relative; overflow:hidden;
+                " onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 12px 30px rgba(139,94,60,0.18)'; this.style.borderColor='#8B5E3C';"
+                    onmouseout="this.style.transform=''; this.style.boxShadow='0 6px 20px rgba(139,94,60,0.08)'; this.style.borderColor='rgba(139,94,60,0.18)';">
+                    <div style="
+                        width:64px; height:64px;
+                        background:linear-gradient(135deg,#8B5E3C,#C08A5B);
+                        border-radius:18px;
+                        display:flex; align-items:center; justify-content:center;
+                        box-shadow:0 6px 16px rgba(139,94,60,0.22);
+                        font-size:30px;
+                    ">🏢</div>
+                    <span style="
+                        font-size:20px;
+                        font-weight:900;
+                        color:#3E2C1C;
+                        letter-spacing:0.5px;
+                    ">Flat</span>
+                    <span style="
+                        font-size:14px;
+                        font-weight:700;
+                        color:#7A6855;
+                        line-height:1.4;
+                    ">Apartments &amp;<br>Multi-storey buildings</span>
+                </button>
+
+                <!-- BUNGALOW Card -->
+                <button onclick="selectPropertyType('bungalow')" id="bungalowCard" style="
+                    background: rgba(255,255,255,0.92);
+                    border: 2px solid rgba(139,94,60,0.18);
+                    border-radius:22px;
+                    padding: 24px 10px;
+                    cursor:pointer;
+                    transition: all 0.25s ease;
+                    box-shadow: 0 6px 20px rgba(139,94,60,0.08);
+                    display:flex; flex-direction:column; align-items:center; gap:10px;
+                    position:relative; overflow:hidden;
+                " onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 12px 30px rgba(91,140,60,0.18)'; this.style.borderColor='#5B8C3C';"
+                    onmouseout="this.style.transform=''; this.style.boxShadow='0 6px 20px rgba(139,94,60,0.08)'; this.style.borderColor='rgba(139,94,60,0.18)';">
+                    <div style="
+                        width:64px; height:64px;
+                        background:linear-gradient(135deg,#5B8C3C,#7DB55A);
+                        border-radius:18px;
+                        display:flex; align-items:center; justify-content:center;
+                        box-shadow:0 6px 16px rgba(91,140,60,0.22);
+                        font-size:30px;
+                    ">🏡</div>
+                    <span style="
+                        font-size:20px;
+                        font-weight:900;
+                        color:#3E2C1C;
+                        letter-spacing:0.5px;
+                    ">Bungalow</span>
+                    <span style="
+                        font-size:14px;
+                        font-weight:700;
+                        color:#7A6855;
+                        line-height:1.4;
+                    ">Villas &amp;<br>Independent houses</span>
+                </button>
+
+                <!-- COMMERCIAL Card -->
+                <button onclick="selectPropertyType('commercial')" id="commercialCard" style="
+                    background: rgba(255,255,255,0.92);
+                    border: 2px solid rgba(139,94,60,0.18);
+                    border-radius:22px;
+                    padding: 24px 10px;
+                    cursor:pointer;
+                    transition: all 0.25s ease;
+                    box-shadow: 0 6px 20px rgba(139,94,60,0.08);
+                    display:flex; flex-direction:column; align-items:center; gap:10px;
+                    position:relative; overflow:hidden;
+                " onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 12px 30px rgba(31,58,96,0.18)'; this.style.borderColor='#1F3A60';"
+                    onmouseout="this.style.transform=''; this.style.boxShadow='0 6px 20px rgba(139,94,60,0.08)'; this.style.borderColor='rgba(139,94,60,0.18)';">
+                    <div style="
+                        width:64px; height:64px;
+                        background:linear-gradient(135deg,#1F3A60,#3B6F9E);
+                        border-radius:18px;
+                        display:flex; align-items:center; justify-content:center;
+                        box-shadow:0 6px 16px rgba(31,58,96,0.22);
+                        font-size:30px;
+                    ">🏬</div>
+                    <span style="
+                        font-size:20px;
+                        font-weight:900;
+                        color:#3E2C1C;
+                        letter-spacing:0.5px;
+                    ">Commercial</span>
+                    <span style="
+                        font-size:14px;
+                        font-weight:700;
+                        color:#7A6855;
+                        line-height:1.4;
+                    ">Shops &amp;<br>Business complexes</span>
+                </button>
+
+            </div>
+
+            <!-- Tagline -->
+            <p style="
+                font-size:15px;
+                font-weight:700;
+                color:#B0998A;
+                margin-top:8px;
+            ">⚡ Powered by Society Management Pro</p>
+
+        </div>
+
+    </div>
+
+    <div id="setupInterface" class="hidden min-h-screen flex items-center justify-center p-6">
+
+
+        <div class="card-bg p-8 rounded-[30px] shadow-2xl w-full max-w-xl">
+
+            <h2 style="
+            font-size:36px;
+            font-weight:900;
+            color:#8B5E3C;
+            margin-bottom:20px;
+            letter-spacing:0.5px;
+            text-align:center;
+        ">
+                Society Portal
+            </h2>
+
+            <div class="space-y-4">
+
+                <input id="setupSocietyName" type="text" maxlength="40" placeholder="Society Name" style="
+                    width:100%;
+                    height:58px;
+                    padding:12px 18px;
+                    border-radius:14px;
+                    font-size:20px;
+                    font-weight:700;
+                " class="input-field">
+
+                <div id="configFields" class="space-y-4">
+
+                    <div class="grid grid-cols-1 gap-4">
+                        <input id="setupBlocks" type="number" min="1" max="99" oninput="
+                            if(this.value.length > 2) this.value = this.value.slice(0,2);
+                            if(typeof generateFlatInputs === 'function') generateFlatInputs(this.value);
+                        " placeholder="Number of Blocks" style="
+                            width:100%;
+                            height:58px;
+                            padding:12px 18px;
+                            border-radius:14px;
+                            font-size:20px;
+                            font-weight:700;
+                        " class="input-field">
+                    </div>
+
+                    <!-- Same Flats For All Blocks Toggle -->
+                    <div id="sameFlatsToggleRow" class="hidden" style="
+                        display:none;
+                        flex-wrap:wrap;
+                        align-items:center;
+                        gap:12px;
+                        background:rgba(139,94,60,0.07);
+                        border:2px solid rgba(139,94,60,0.18);
+                        border-radius:14px;
+                        padding:12px 18px;
+                    ">
+                        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;flex:1;min-width:200px;">
+                            <div style="position:relative;width:42px;height:22px;flex-shrink:0;">
+                                <input type="checkbox" id="sameFlatsCheck" onchange="toggleSameFlats()"
+                                    style="opacity:0;width:0;height:0;position:absolute;">
+                                <span id="sameFlatsTrack" style="
+                                    position:absolute;inset:0;
+                                    background:#D9C3AE;
+                                    border-radius:999px;
+                                    transition:0.25s;
+                                    cursor:pointer;
+                                "></span>
+                                <span id="sameFlatsThumb" style="
+                                    position:absolute;
+                                    left:2px;top:2px;
+                                    width:18px;height:18px;
+                                    background:white;
+                                    border-radius:50%;
+                                    transition:0.25s;
+                                    box-shadow:0 2px 4px rgba(0,0,0,0.18);
+                                "></span>
+                            </div>
+                            <span id="sameFlatsLabel" style="font-size:16px;font-weight:800;color:#5B3A29;">Same flats
+                                in all blocks</span>
+                        </label>
+                        <div id="globalFlatsInputs" style="display:none; gap:10px; width:100%;">
+                            <!-- Populated by JS based on property type -->
+                        </div>
+                    </div>
+
+                    <div id="dynamicFlatsContainer" class="grid grid-cols-2 gap-4">
+                        <!-- Dynamically populated by JS based on blocks -->
+                    </div>
+
+                    <input id="setupUser" type="text" maxlength="20" placeholder="Admin Username" style="
+                        width:100%;
+                        height:58px;
+                        padding:12px 18px;
+                        border-radius:14px;
+                        font-size:20px;
+                        font-weight:700;
+                    " class="input-field">
+
+                    <div class="pwd-wrapper">
+                        <input id="setupPass" type="password" maxlength="20" placeholder="Admin Password" style="
+                            width:100%;
+                            height:58px;
+                            padding:12px 72px 12px 18px;
+                            border-radius:14px;
+                            font-size:20px;
+                            font-weight:700;
+                        " class="input-field">
+                        <button type="button" class="pwd-eye" onclick="togglePasswordVisibility('setupPass', this)" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none;"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                    </div>
+
+                </div>
+
+                <button onclick="runSetup()" style="
+                    width:100%;
+                    height:60px;
+                    border:none;
+                    border-radius:14px;
+                    background:linear-gradient(135deg,#8B5E3C,#C08A5B);
+                    color:white;
+                    font-size:22px;
+                    font-weight:900;
+                    letter-spacing:1px;
+                    margin-top:12px;
+                    cursor:pointer;
+                    box-shadow:0 8px 20px rgba(139,94,60,0.22);
+                    transition:0.25s;
+                ">
+                    Initialize Society
+                </button>
+
+                <div style="display:flex; flex-direction:column; align-items:center; gap:8px; margin-top:12px;">
+                    <button onclick="toggleResidentLogin()" style="
+                        background:none;
+                        border:none;
+                        color:#8B5E3C;
+                        font-size:18px;
+                        font-weight:900;
+                        cursor:pointer;
+                    " id="resLoginBtn">
+                        Resident Login
+                    </button>
+                    <p style="
+                        font-size:16px;
+                        color:#7A6855;
+                        margin:0;
+                    ">
+                        Admin exists?
+                        <button onclick="toggleLoginMode()" style="
+                            background:none;
+                            border:none;
+                            color:#8B5E3C;
+                            font-size:16px;
+                            font-weight:900;
+                            cursor:pointer;
+                            text-decoration:underline;
+                        ">
+                            Admin Login
+                        </button>
+                    </p>
+
+                    <button onclick="showLanding()" style="
+                        background:none;
+                        border:none;
+                        color:#7A6855;
+                        font-size:16px;
+                        font-weight:900;
+                        cursor:pointer;
+                    ">
+                        Back to Selection
+                    </button>
+                </div>
+
+            </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <div id="residentInterface" class="hidden min-h-screen flex items-center justify-center p-6">
+
+        <div class="card-bg w-full max-w-xl p-8 rounded-[30px] shadow-2xl">
+
+            <h2 id="resLoginHeading" style="
+            font-size:58px;
+            font-weight:900;
+            color:#8B5E3C;
+            margin-bottom:34px;
+            text-align:center;
+            letter-spacing:1px;
+        ">
+                Resident Login
+            </h2>
+
+            <!-- Form -->
+            <div class="space-y-6">
+
+                <!-- Username -->
+                <input id="resLoginUsername" type="text" maxlength="40" placeholder="Resident Username" autocomplete="off"
+                    class="input-field" style="
+                    width:100%;
+                    height:92px;
+                    padding:24px 28px;
+                    border-radius:24px;
+                    font-size:34px;
+                    font-weight:700;
+                ">
+
+                <div class="pwd-wrapper">
+                    <input id="resPassword" type="password" maxlength="20" placeholder="Password"
+                        autocomplete="new-password" class="input-field" style="
+        width:100%;
+        height:92px;
+        padding:24px 72px 24px 28px;
+        border-radius:24px;
+        font-size:34px;
+        font-weight:700;
+    ">
+                    <button type="button" class="pwd-eye" onclick="togglePasswordVisibility('resPassword', this)" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none;"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                </div>
+                <!-- Login Button -->
+                <button onclick="attemptResidentLogin()" style="
+                    width:100%;
+                    height:110px;
+                    border:none;
+                    border-radius:26px;
+                    background:linear-gradient(135deg,#8B5E3C,#C08A5B);
+                    color:white;
+                    font-size:42px;
+                    font-weight:900;
+                    letter-spacing:1.5px;
+                    margin-top:16px;
+                    cursor:pointer;
+                    box-shadow:
+                        0 14px 32px rgba(139,94,60,0.28);
+                ">
+                    Verify & Enter
+                </button>
+                <button onclick="forgotResidentPassword()" style="
+    width:100%;
+    background:none;
+    border:none;
+    color:#8B5E3C;
+    font-size:30px;
+    font-weight:900;
+    margin-top:16px;
+    cursor:pointer;
+">
+                    Forgot Password?
+                </button>
+                <!-- Back -->
+                <button onclick="toggleResidentLogin()" style="
+                    width:100%;
+                    background:none;
+                    border:none;
+                    color:#8B5E3C;
+                    font-size:34px;
+                    font-weight:900;
+                    margin-top:18px;
+                    cursor:pointer;
+                ">
+                    Back
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="loginInterface" class="hidden min-h-screen flex items-center justify-center p-6">
+
+        <div class="card-bg p-8 rounded-[30px] shadow-2xl w-full max-w-xl text-center">
+
+            <h2 style="
+            font-size:64px;
+            font-weight:900;
+            color:#3E2C1C;
+            margin-bottom:40px;
+        ">
+                Admin Login
+            </h2>
+
+            <div class="space-y-6">
+                <input id="loginUser" type="text" maxlength="20" placeholder="Username" autocomplete="off"
+                    class="input-field w-full" style="
+                    height:92px;
+                    padding:24px 28px;
+                    border-radius:24px;
+                    font-size:34px;
+                    font-weight:700;
+                ">
+
+                <div class="pwd-wrapper">
+                    <input id="loginPass" type="password" maxlength="20" placeholder="Password" autocomplete="new-password"
+                        class="input-field w-full" style="
+                        height:92px;
+                        padding:24px 72px 24px 28px;
+                        border-radius:24px;
+                        font-size:34px;
+                        font-weight:700;
+                    ">
+                    <button type="button" class="pwd-eye" onclick="togglePasswordVisibility('loginPass', this)" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none;"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                </div>
+
+                <button onclick="attemptLogin()" style="
+                    width:100%;
+                    height:100px;
+                    border:none;
+                    border-radius:24px;
+                    background:linear-gradient(135deg,#8B5E3C,#C08A5B);
+                    color:white;
+                    font-size:40px;
+                    font-weight:900;
+                    cursor:pointer;
+                    margin-top:14px;
+                    box-shadow:0 14px 32px rgba(139,94,60,0.28);
+                ">
+                    Access Dashboard
+                </button>
+
+                <!-- Inline error message for admin login -->
+                <p id="loginErr"
+                    style="color:#DC2626;font-size:22px;font-weight:700;display:none;text-align:center;margin-top:14px;">
+                </p>
+
+                <p style="text-align:center; margin-top:16px;">
+                    <a href="#" onclick="forgotAdminPassword(); return false;"
+                        style="color:#8B5E3C; font-size:30px; font-weight:900; text-decoration:underline;">Forgot Admin
+                        Password?</a>
+                </p>
+
+                <button onclick="backToSetup()" style="
+                    width:100%;
+                    background:none;
+                    border:none;
+                    color:#7A6855;
+                    font-size:34px;
+                    font-weight:900;
+                    margin-top:18px;
+                    cursor:pointer;
+                ">
+                    Back
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="dashboardInterface" class="hidden">
+
+        <main class="p-4 md:p-8 max-w-[1350px] mx-auto">
+
+            <header class="top-header">
+
+                <div class="header-inner">
+
+                    <!-- LEFT: SOCIETY TITLE -->
+                    <h1 id="societyTitle" class="header-title"></h1>
+
+                    <!-- RIGHT CONTROLS & ACTIONS -->
+                    <div class="header-controls">
+
+                        <div class="control-row">
+
+                            <!-- MONTH -->
+
+                            <div style="
+        display:flex;
+        flex-direction:column;
+        gap:6px;
+    ">
+                                <label style="
+            font-size:10px;
+            font-weight:900;
+            letter-spacing:1.5px;
+            color:#8B5E3C;
+            text-transform:uppercase;
+        ">
+                                    View Month
+                                </label>
+
+                                <select id="viewMonth" onchange="handlePeriodChange()" class="header-input"></select>
+                            </div>
+
+                            <!-- YEAR -->
+
+                            <div style="
+        display:flex;
+        flex-direction:column;
+        gap:6px;
+    ">
+                                <label style="
+            font-size:10px;
+            font-weight:900;
+            letter-spacing:1.5px;
+            color:#8B5E3C;
+            text-transform:uppercase;
+        ">
+                                    View Year
+                                </label>
+
+                                <select id="viewYear" onchange="handlePeriodChange()" class="header-input"></select>
+                            </div>
+
+                        </div>
+
+                        <div class="control-box">
+                            <label class="danger-label">Global Due Day</label>
+
+                            <input type="date" id="globalDueDate" onchange="updateGlobalDueDay()" onblur="updateGlobalDueDay()" class="header-input">
+                        </div>
+
+                        <!-- FAR RIGHT: ACTION MENU DROPDOWN -->
+                        <div class="header-menu-dropdown-container">
+                            <button class="header-menu-btn" onclick="toggleHeaderMenu(event)" title="Actions Menu">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                                </svg>
+                            </button>
+                            <div id="headerDropdownMenu" class="header-dropdown-menu hidden">
+                                <button onclick="toggleBankModal(); closeHeaderMenu()" class="menu-item-btn">
+                                    🏦 <span>Bank</span>
+                                </button>
+                                <button onclick="toggleCommitteeModal(); closeHeaderMenu()" class="menu-item-btn">
+                                    👥 <span>Committee</span>
+                                </button>
+                                <button onclick="toggleRulesPage(); closeHeaderMenu()" class="menu-item-btn">
+                                    📜 <span>Rules</span>
+                                </button>
+                                <button id="menuMaintenanceBtn" onclick="toggleMaintenanceModal(); closeHeaderMenu()" class="menu-item-btn">
+                                    🔧 <span>Monthly Maintenance</span>
+                                </button>
+                                <button id="menuSocietyDetailsBtn" onclick="openSocietyDetailsModal(); closeHeaderMenu()" class="menu-item-btn">
+                                    🏢 <span id="menuSocietyDetailsText">Residency Details</span>
+                                </button>
+                                <div class="menu-divider"></div>
+                                <button onclick="confirmLogout(); closeHeaderMenu()" class="menu-item-btn logout-item">
+                                    🚪 <span>Logout</span>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+            <div class="p-4 md:p-8 max-w-[1350px] mx-auto">
+
+                <div id="adminStats" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+
+                    <div class="card-bg p-6 rounded-3xl text-center">
+                        <h3 id="totalOccupied" class="text-3xl font-bold">0</h3>
+                        <p class="text-[10px] text-[#7A6855] uppercase tracking-tighter">
+                            Occupied
+                        </p>
+                    </div>
+
+                    <div class="card-bg p-6 rounded-3xl text-center">
+                        <h3 id="paidCount" class="text-3xl font-bold text-emerald-400">0</h3>
+                        <p class="text-[10px] text-emerald-500 uppercase tracking-tighter">
+                            Paid
+                        </p>
+                    </div>
+
+                    <div class="card-bg p-6 rounded-3xl text-center">
+                        <h3 id="pendingCount" class="text-3xl font-bold text-rose-400">0</h3>
+                        <p class="text-[10px] text-rose-500 uppercase tracking-tighter">
+                            Pending
+                        </p>
+                    </div>
+
+                    <div class="card-bg p-6 rounded-3xl text-center">
+                        <h3 id="overdueCount" class="text-3xl font-bold text-orange-400">0</h3>
+                        <p id="overdueFlatsLabel" class="text-[10px] text-orange-500 uppercase tracking-tighter">
+                            Overdue Flats
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- DASHBOARD ANALYTICS -->
+                <div id="analyticsPanel" class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+
+                    <div class="card-bg p-6 rounded-3xl text-center">
+                        <h3 id="monthlyCollection">₹0</h3>
+                        <p>Monthly Collection</p>
+                    </div>
+
+                    <div class="card-bg p-6 rounded-3xl text-center">
+                        <h3 id="pendingAmount">₹0</h3>
+                        <p>Pending Amount</p>
+                    </div>
+
+                    <div class="card-bg p-6 rounded-3xl text-center">
+                        <h3 id="yearlyPaidCount">0</h3>
+                        <p>Yearly Collection</p>
+                    </div>
+
+                    <div class="card-bg p-6 rounded-3xl text-center expense-hover-trigger" style="
+        cursor:pointer;
+        position:relative;
+     " onclick="toggleExpensePage()">
+
+                        <h3 id="monthlyExpense">₹0</h3>
+
+                        <p>Monthly Expenditure</p>
+
+
+                    </div>
+                </div>
+
+                <!-- NOTIFICATIONS PAGE -->
+                <!-- RECENT NOTIFICATIONS ON DASHBOARD -->
+                <div id="notificationsPanel" class="card-bg p-8 rounded-[35px] mb-8" style="overflow:hidden;">
+
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;overflow:hidden;">
+                        <h2 style="font-size:18px;font-weight:900;color:#8B5E3C;white-space:nowrap;">
+                            Recent Notices
+                        </h2>
+
+                        <button onclick="toggleNoticePage()" style="
+    background:linear-gradient(135deg,#8B5E3C,#C08A5B);
+    color:white;
+    border:none;
+    border-radius:12px;
+    font-size:13px;
+    font-weight:900;
+    padding:8px 16px;
+    white-space:nowrap;
+    flex-shrink:0;
+    cursor:pointer;
+">
+                            <span id="noticeBtnText">Manage Notices</span>
+                        </button>
+                    </div>
+
+                    <div id="recentNoticeList" class="space-y-4 mt-6"></div>
+
+                </div>
+
+                <div id="mainLayout" class="flex flex-col lg:flex-row gap-6 items-start">
+
+                    <div id="residentPanel" class="hidden w-full lg:w-[400px] space-y-6 lg:sticky lg:top-28">
+                        <div class="card-bg p-8 rounded-[40px] border-amber-800/20">
+                            <h2 class="text-lg font-bold text-[#3E2C1C] mb-1">My Dashboard</h2>
+                            <p class="text-[#7A6855] text-lg mb-6">Flat: <span id="resFlatHeader"
+                                    class="text-[#3E2C1C] font-bold"></span></p>
+
+                            <div class="bg-amber-900/5 p-6 rounded-3xl mb-4 text-center">
+                                <span id="resDuesTitle" style="
+            display:block;
+            font-size:20px;
+            font-weight:900;
+            color:#4A3425;
+            letter-spacing:1px;
+            margin-bottom:12px;
+        ">
+                                    Monthly Dues
+                                </span>
+                                <div id="resStatusPill"
+                                    class="inline-block px-3 py-1 rounded-full font-black text-[10px] mb-2 uppercase">
+                                    PENDING</div>
+                                <h3 class="text-2xl font-black text-[#3E2C1C]">₹<span id="resAmountHeader">0</span></h3>
+                                <p style="
+        font-size:16px;
+        font-weight:800;
+        color:#9C6B45;
+        margin-top:14px;
+    ">
+                                    Due by:
+                                    <span id="resDueHeader" style="
+                color:#DC2626;
+                font-weight:900;
+                font-size:15px;
+            "></span>
+                                </p>
+                                <p id="resPaidDateRow" class="text-[15px] text-emerald-400 mt-1 hidden">
+                                    Paid Date: <span id="resPaidDateHeader"></span>
+                                    <br>
+                                    Payment Method: <span id="resPaymentMethodHeader">-</span>
+                                </p>
+                            </div>
+
+                            <div class="space-y-4">
+                                <span style="
+        display:block;
+        font-size:20px;
+        font-weight:900;
+        color:#4A3425;
+        letter-spacing:1px;
+        margin-bottom:12px;
+    ">
+                                    Payment Gateway
+                                </span>
+                                <div
+                                    class="flex flex-col items-center p-4 bg-amber-900/5 rounded-2xl border border-amber-900/10">
+                                    <img id="resQR" src=""
+                                        class="w-32 h-32 rounded-lg border-2 border-emerald-400 mb-3 hidden">
+                                    <div id="resNoQR" class="text-[#7A6855] text-[10px] italic mb-2">QR Code Not Set
+                                    </div>
+                                    <div class="text-center">
+                                        <p id="resBankName" class="text-[#3E2C1C] text-2xl font-bold">-</p>
+                                        <p id="resBankAcc" class="text-emerald-400 font-mono text-2xl">-</p>
+                                        <p id="resBankIfsc" style="
+            color:#7A6855;
+            font-family:monospace;
+            font-size:20px;
+            font-weight:900;
+            letter-spacing:1px;
+            text-transform:uppercase;
+            margin-top:10px;
+        ">
+                                            -
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex-1 w-full space-y-6">
+                        <div class="society-status-row">
+                            <h2 class="society-status-title" style="
+    font-weight:900;
+    letter-spacing:1px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    text-shadow: 0 2px 10px rgba(139,94,60,0.15);
+    white-space:nowrap;
+    flex-shrink:0;
+">
+                                <span style="
+        width:14px;
+        height:14px;
+        background:#29B6F6;
+        border-radius:50%;
+        display:inline-block;
+    "></span>
+                                Society Status
+                            </h2>
+
+                            <div class="society-status-actions">
+                                <button onclick="openWhatsAppBlast('pending')" id="waBlasPendingBtn" class="hidden"
+                                    style="background:linear-gradient(135deg,#EF4444,#B91C1C);color:white;border:none;height:52px;padding:0 20px;border-radius:14px;font-size:15px;font-weight:900;cursor:pointer;display:none;align-items:center;justify-content:center;gap:6px;text-transform:uppercase;letter-spacing:0.5px;box-shadow:0 8px 16px rgba(239,68,68,0.25);white-space:nowrap;flex-shrink:0;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+                                        <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.528 5.852L.057 23.5l5.817-1.448A11.935 11.955 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.853 0-3.596-.498-5.1-1.367l-.365-.214-3.766.937.976-3.644-.237-.376A9.946 9.946 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
+                                    </svg>
+                                    Notify Pending
+                                </button>
+
+                                <button onclick="openWhatsAppBlast('paid')" id="waBlastPaidBtn" class="hidden"
+                                    style="background:linear-gradient(135deg,#22C55E,#15803D);color:white;border:none;height:52px;padding:0 20px;border-radius:14px;font-size:15px;font-weight:900;cursor:pointer;display:none;align-items:center;justify-content:center;gap:6px;text-transform:uppercase;letter-spacing:0.5px;box-shadow:0 8px 16px rgba(34,197,94,0.25);white-space:nowrap;flex-shrink:0;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+                                        <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.528 5.852L.057 23.5l5.817-1.448A11.935 11.955 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.853 0-3.596-.498-5.1-1.367l-.365-.214-3.766.937.976-3.644-.237-.376A9.946 9.946 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
+                                    </svg>
+                                    Notify Paid
+                                </button>
+
+                                <button onclick="exportToExcel()" id="exportBtn" class="hidden"
+                                    style="background:linear-gradient(135deg,#10B981,#047857);color:white;border:none;height:52px;padding:0 20px;border-radius:14px;font-size:15px;font-weight:900;cursor:pointer;display:none;align-items:center;justify-content:center;gap:6px;text-transform:uppercase;letter-spacing:0.5px;box-shadow:0 8px 16px rgba(16,185,129,0.25);white-space:nowrap;flex-shrink:0;">
+                                    📥 Export
+                                </button>
+
+                                <button onclick="openImportModal()" id="importBtn" class="hidden"
+                                    style="background:linear-gradient(135deg,#8B5E3C,#6B4226);color:white;border:none;height:52px;padding:0 20px;border-radius:14px;font-size:15px;font-weight:900;cursor:pointer;display:none;align-items:center;justify-content:center;gap:6px;text-transform:uppercase;letter-spacing:0.5px;box-shadow:0 8px 16px rgba(139,94,60,0.25);white-space:nowrap;flex-shrink:0;">
+                                    📤 Import Excel/CSV
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="search-filter-wrapper">
+                            <input id="searchBox" type="text" maxlength="100" placeholder="Search any flat details..."
+                                onkeyup="applyFilters()">
+                            <div id="blockFilterContainer" class="hidden flex flex-wrap items-center gap-3">
+                                <select id="blockFilter" onchange="applyFilters()">
+                                    <option value="">All Blocks</option>
+                                </select>
+                                <select id="paymentMethodFilter" onchange="applyFilters()">
+                                    <option value="all">All Payments</option>
+                                    <option value="Cash">Cash</option>
+                                    <option value="Check">Check</option>
+                                    <option value="Bank Transfer">Bank Transfer</option>
+                                    <option value="UPI">UPI</option>
+                                </select>
+                                <select id="statusFilter" onchange="applyFilters()">
+                                    <option value="">All Status</option>
+                                    <option value="Paid">Paid</option>
+                                    <option value="Pending">Pending</option>
+                                </select>
+                                <select id="planFilter" onchange="applyFilters()">
+                                    <option value="all">Maintenance Plan</option>
+                                    <option value="monthly">Monthly</option>
+                                    <option value="yearly">Yearly</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="card-bg rounded-[30px] overflow-hidden">
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left">
+                                    <thead>
+                                        <tr class="table-header-row">
+                                            <th id="thFlatHeader" class="p-6">FLAT</th>
+                                            <th class="p-6">RESIDENT DETAILS</th>
+                                            <th class="p-6">STATUS</th>
+                                            <th class="p-6">PAID DATE</th>
+                                            <th class="p-6">AMOUNT</th>
+                                            <th class="p-6 text-center">ACTION</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="dashboardTable" class="divide-y divide-amber-900/10"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+
+    <div id="adminForm" class="hidden fixed inset-0 z-[200] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-md modal-backdrop" onclick="closeForm()"></div>
+        <div
+            class="card-bg relative w-full max-w-5xl p-8 rounded-[35px] shadow-2xl border border-amber-800/20 max-h-[90vh] overflow-y-auto">
+            <form onsubmit="event.preventDefault();" style="margin: 0; padding: 0;">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 id="editFormHeading" class="text-2xl font-bold text-[#8B5E3C]">
+                        Edit Record
+                    </h2>
+
+                    <button type="button" onclick="closeForm()" style="
+                width:48px;
+                height:48px;
+                border-radius:50%;
+                background:#A67C52;
+                color:white;
+                font-size:28px;
+                font-weight:900;
+                border:none;
+                cursor:pointer;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                transition:0.2s;
+            ">
+                        ×
+                    </button>
+                </div>
+
+
+            <div id="ownersSectionContainer">
+                <div id="standardOwnersRow" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <div>
+                        <span id="ownerLabel" style="font-size:14px; font-weight:900; color:#8B5E3C; display:block; margin-bottom:8px;">
+                            Owner
+                        </span>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <input type="radio" name="payerRadio" value="ownerName" class="payer-radio-btn" title="Set as Payer">
+                            <input id="ownerName" name="ownerName" autocomplete="name" type="text" maxlength="30" class="p-4 rounded-xl input-field w-full" onfocus="checkAssociatedRadio('ownerName')">
+                        </div>
+                    </div>
+                    <div>
+                        <span id="phoneLabel" style="font-size:14px; font-weight:900; color:#8B5E3C; display:block; margin-bottom:8px;">
+                            Phone
+                        </span>
+                        <input id="phone" name="phone" autocomplete="tel" type="text" maxlength="10" class="p-4 rounded-xl input-field w-full">
+                    </div>
+                </div>
+                <div id="dynamicOwnersContainer" class="space-y-4 mb-6 hidden"></div>
+                <div id="commercialOwnerActionRow" class="hidden mb-6">
+                    <button type="button" onclick="addCommercialOwner()" style="
+                        background: rgba(139,94,60,0.1);
+                        color: #8B5E3C;
+                        border: 1px dashed rgba(139,94,60,0.4);
+                        padding: 8px 16px;
+                        border-radius: 12px;
+                        font-size: 13px;
+                        font-weight: 800;
+                        cursor: pointer;
+                        display: flex;
+                        align-items: center;
+                        gap: 6px;
+                        transition: 0.2s;
+                    " onmouseover="this.style.background='rgba(139,94,60,0.15)'" onmouseout="this.style.background='rgba(139,94,60,0.1)'">
+                        <span>➕</span> Add Owner
+                    </button>
+                </div>
+            </div>
+
+            <div id="residentCredentialsSection" class="grid grid-cols-1 gap-2 mb-6">
+
+                <div>
+                    <span id="resUsernameLabel" style="font-size:14px; font-weight:900; color:#8B5E3C; display:block; margin-bottom:8px;">
+                        Resident Username
+                    </span>
+                    <input id="resUsername" name="username" autocomplete="username" type="text" maxlength="30" placeholder="Unique Resident Username" class="p-4 rounded-xl input-field w-full">
+                    <p style="font-size:12px; font-weight:600; color:#7A6855; margin-top:6px;">
+                        Residents set their own password on the Resident Portal using House No., Phone Number &amp; OTP.
+                    </p>
+                </div>
+
+            </div>
+
+            <div id="standardRentalSection" class="p-5 bg-amber-900/5 rounded-2xl mb-6 border border-amber-900/10">
+
+                <div class="flex items-center gap-4 mb-4">
+
+                    <span style="font-size:14px; font-weight:900; color:#8B5E3C; line-height:1.2;">
+                        Tenant Status
+                    </span>
+
+                    <select id="isRental" onchange="toggleRentalFields()"
+                        class="p-1 rounded-lg input-field text-[10px]">
+                        <option value="No">Self Occupied</option>
+                        <option value="Yes">Rental</option>
+                    </select>
+
+                </div>
+
+                <div id="rentalInputs" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <input type="radio" name="payerRadio" value="rentalName" class="payer-radio-btn" title="Set as Payer">
+                        <input id="rentalName" name="rentalName" autocomplete="name" type="text" placeholder="Tenant Name" maxlength="30"
+                            class="p-4 rounded-xl input-field w-full" onfocus="checkAssociatedRadio('rentalName')">
+                    </div>
+
+                    <input id="rentalPhone" name="rentalPhone" autocomplete="tel" type="text" maxlength="10" placeholder="Tenant Mobile"
+                        class="p-4 rounded-xl input-field w-full">
+
+                </div>
+
+            </div>
+
+            <div id="dynamicRentalsSection" class="p-5 bg-amber-900/5 rounded-2xl mb-6 border border-amber-900/10 hidden">
+                <span id="rentalsHeading" style="font-size:14px; font-weight:900; color:#8B5E3C; display:block; margin-bottom:12px;">
+                    Rentals / Tenants
+                </span>
+                <div id="dynamicRentalsContainer" class="space-y-4 mb-4"></div>
+                <button type="button" id="addRentalBtn" onclick="addCommercialRental()" style="
+                    background: rgba(139,94,60,0.1);
+                    color: #8B5E3C;
+                    border: 1px dashed rgba(139,94,60,0.4);
+                    padding: 8px 16px;
+                    border-radius: 12px;
+                    font-size: 13px;
+                    font-weight: 800;
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                    transition: 0.2s;
+                " onmouseover="this.style.background='rgba(139,94,60,0.15)'" onmouseout="this.style.background='rgba(139,94,60,0.1)'">
+                    <span id="addRentalBtnText">➕ Add Tenant</span>
+                </button>
+            </div>
+
+            <!-- OWNERSHIP TRANSFER SECTION -->
+            <div id="ownerTransferSection" style="
+                background: linear-gradient(135deg, rgba(139,94,60,0.08), rgba(192,138,91,0.05));
+                border: 1.5px solid rgba(139,94,60,0.2);
+                border-radius: 20px;
+                padding: 20px 24px;
+                margin-bottom: 24px;
+            ">
+                <div style="display:flex; align-items:center; gap:14px; margin-bottom:0;">
+                    <label style="display:flex; align-items:center; gap:10px; cursor:pointer;">
+                        <input type="checkbox" id="enableTransfer" onchange="toggleTransferFields()" style="
+                            width:16px; height:16px; accent-color:#8B5E3C; cursor:pointer;
+                        ">
+                        <span style="font-size:14px; font-weight:900; color:#8B5E3C;">
+                            Schedule Ownership Transfer?
+                        </span>
+                    </label>
+                    <span style="font-size:14px; color:#9C6B45; font-weight:700;">
+                        (e.g. current owner until Dec, new owner from Jan)
+                    </span>
+                </div>
+
+                <div id="transferFields" class="hidden" style="margin-top:16px;">
+                    <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:14px; align-items:end;">
+                        <div>
+                            <span
+                                style="font-size:18px; font-weight:900; color:#8B5E3C; display:block; margin-bottom:8px;">
+                                New Owner Name
+                            </span>
+                            <input id="futureOwnerName" type="text" maxlength="30" placeholder="e.g. Rahul Sharma"
+                                class="p-4 rounded-xl input-field w-full" style="font-size:18px;"
+                                oninput="updateTransferPreview()">
+                        </div>
+                        <div>
+                            <span
+                                style="font-size:18px; font-weight:900; color:#8B5E3C; display:block; margin-bottom:8px;">
+                                New Owner Phone
+                            </span>
+                            <input id="futureOwnerPhone" type="text" maxlength="10" placeholder="e.g. 9876543210"
+                                class="p-4 rounded-xl input-field w-full" style="font-size:18px;">
+                        </div>
+                        <div>
+                            <span
+                                style="font-size:18px; font-weight:900; color:#8B5E3C; display:block; margin-bottom:8px;">
+                                Transfer From Month
+                            </span>
+                            <select id="transferMonth" class="input-field w-full p-4 rounded-xl" style="font-size:18px;"
+                                onchange="updateTransferPreview()">
+                                <option value="January">January</option>
+                                <option value="February">February</option>
+                                <option value="March">March</option>
+                                <option value="April">April</option>
+                                <option value="May">May</option>
+                                <option value="June">June</option>
+                                <option value="July">July</option>
+                                <option value="August">August</option>
+                                <option value="September">September</option>
+                                <option value="October">October</option>
+                                <option value="November">November</option>
+                                <option value="December">December</option>
+                            </select>
+                        </div>
+                        <div>
+                            <span
+                                style="font-size:18px; font-weight:900; color:#8B5E3C; display:block; margin-bottom:8px;">
+                                Transfer Year
+                            </span>
+                            <select id="transferYear" class="input-field w-full p-4 rounded-xl" style="font-size:18px;"
+                                onchange="updateTransferPreview()">
+                                <!-- Populated by JS -->
+                            </select>
+                        </div>
+                    </div>
+                    <div style="
+                        margin-top:12px;
+                        padding:10px 16px;
+                        background:rgba(217,119,6,0.1);
+                        border-radius:12px;
+                        border:1px solid rgba(217,119,6,0.2);
+                    ">
+                        <span id="transferPreviewText" style="font-size:15px; font-weight:800; color:#B45309;">
+                            📋 Preview: Current owner keeps all months before the selected transfer date. New owner gets
+                            all months from the transfer date onwards.
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="edit-payment-grid">
+
+                <div class="edit-field">
+                    <span>Status</span>
+                    <select id="maintenance" class="input-field">
+                        <option value="Pending">Pending</option>
+                        <option value="Paid">Paid</option>
+                    </select>
+                </div>
+
+                <div class="edit-field">
+                    <span>Plan</span>
+                    <select id="paymentPlan" onchange="updateYearlyAmount()" class="input-field">
+                        <option value="monthly">Monthly</option>
+                        <option value="yearly">Yearly</option>
+                    </select>
+                </div>
+
+                <div class="edit-field">
+                    <span>Amount</span>
+                    <input id="maintenanceAmount" type="number" min="0" max="999999" oninput="
+        if(this.value.length > 7)
+        this.value = this.value.slice(0,7);
+    " class="input-field">
+                </div>
+
+                <div class="edit-field">
+                    <span>Payment Method</span>
+                    <select id="paymentMethod" class="input-field">
+                        <option value="Cash">💵 Cash</option>
+                        <option value="Check">🪙 Check</option>
+                        <option value="Bank Transfer">🏦 Bank Transfer</option>
+                        <option value="UPI">📱 UPI</option>
+                    </select>
+                </div>
+
+                <div class="edit-field" id="paidByContainer" style="display:none;">
+                    <span>Paid By</span>
+                    <select id="paidBy" class="input-field">
+                        <!-- Populated dynamically -->
+                    </select>
+                </div>
+
+            </div>
+            <input type="hidden" id="block"><input type="hidden" id="flatNumber"><input type="hidden"
+                id="editMonth"><input type="hidden" id="editYear">
+
+            <div class="flex justify-center mt-6">
+
+                <button type="button" onclick="saveFlat()" style="
+                    position:relative;
+                    overflow:hidden;
+                    padding:12px 36px;
+                    border:none;
+                    border-radius:14px;
+                    background:linear-gradient(135deg,#8B5E3C,#C08A5B);
+                    color:white;
+                    font-size:16px;
+                    font-weight:900;
+                    letter-spacing:0.5px;
+                    cursor:pointer;
+                    display:flex;
+                    align-items:center;
+                    gap:10px;
+                    box-shadow:0 8px 20px rgba(139,94,60,0.28);
+                    transition:0.25s ease;
+                " onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 14px 28px rgba(139,94,60,0.38)';"
+                   onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 20px rgba(139,94,60,0.28)';">
+                    <span style="font-size:18px;">💾</span>
+                    Save Changes
+                </button>
+
+            </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MONTHLY MAINTENANCE MODAL ==================== -->
+    <div id="maintenanceModal" class="hidden fixed inset-0 flex items-center justify-center z-[110] p-4">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-lg modal-backdrop" onclick="toggleMaintenanceModal()"></div>
+        <div class="card-bg w-full max-w-md p-8 rounded-[40px] relative border-amber-400/20">
+            <button onclick="toggleMaintenanceModal()" style="
+                position:absolute; top:20px; right:20px;
+                width:36px; height:36px; border-radius:50%;
+                background:#8B5E3C; color:white;
+                font-size:18px; font-weight:900; border:none;
+                cursor:pointer; display:flex; align-items:center; justify-content:center;
+            ">×</button>
+            <h3 class="text-2xl font-bold mb-6" style="color:#8B5E3C;">
+                Monthly Maintenance
+            </h3>
+            <p class="text-[#7A6855] text-sm mb-4">
+                Set a global monthly maintenance amount. This will apply by default to all flats unless overridden.
+            </p>
+            <div style="margin-bottom: 20px;">
+                <label style="display:block; font-size:13px; font-weight:900; color:#8B5E3C; text-transform:uppercase; margin-bottom:8px;">
+                    Monthly Maintenance Amount (₹)
+                </label>
+                <input id="globalMaintenanceAmount" type="number" min="0" max="999999" placeholder="Enter amount"
+                    class="p-4 input-field rounded-xl text-xl w-full">
+            </div>
+            <button id="saveGlobalMaintenanceBtn" onclick="saveGlobalMaintenance()" style="
+                width:100%; height:52px; border:none; border-radius:14px;
+                background:linear-gradient(135deg,#8B5E3C,#C08A5B);
+                color:white; font-size:18px; font-weight:900; cursor:pointer;
+                box-shadow:0 8px 24px rgba(139,94,60,0.25);
+            ">Save Settings</button>
+        </div>
+    </div>
+
+    <!-- ==================== SOCIETY / RESIDENCY DETAILS & BULK IMPORT MODAL ==================== -->
+    <div id="societyDetailsModal" class="hidden fixed inset-0 flex items-center justify-center z-[150] p-4">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-lg modal-backdrop" onclick="closeSocietyDetailsModal()"></div>
+        <div class="card-bg w-full max-w-4xl p-6 sm:p-8 rounded-[35px] relative border border-amber-800/20 max-h-[92vh] overflow-y-auto">
+            <button onclick="closeSocietyDetailsModal()" style="
+                position:absolute; top:20px; right:20px;
+                width:38px; height:38px; border-radius:50%;
+                background:#8B5E3C; color:white;
+                font-size:22px; font-weight:900; border:none;
+                cursor:pointer; display:flex; align-items:center; justify-content:center;
+                transition:0.2s;
+            ">×</button>
+
+            <!-- Modal Header -->
+            <div class="flex items-center gap-3 mb-2">
+                <span style="font-size:32px;">🏢</span>
+                <div>
+                    <h3 id="societyDetailsModalTitle" class="text-2xl sm:text-3xl font-extrabold text-[#8B5E3C]">
+                        Residency Details
+                    </h3>
+                    <p id="societyDetailsModalSubtitle" class="text-xs sm:text-sm text-[#7A6855] font-semibold">
+                        Edit residency structure, upload flat details via Excel/CSV, or delete residency.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tab Navigation Bar -->
+            <div id="societyDetailsTabs" class="flex flex-wrap gap-2 my-5 p-1.5 rounded-2xl bg-amber-900/10 border border-amber-900/10">
+                <button type="button" id="tabBtnStructure" onclick="switchSocietyDetailsTab('structure')"
+                    class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-sm font-extrabold transition-all text-white bg-[#8B5E3C] shadow-md flex items-center justify-center gap-2">
+                    <span>🏗️</span> Structure &amp; Setup
+                </button>
+                <button type="button" id="tabBtnUpload" onclick="switchSocietyDetailsTab('upload')"
+                    class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-sm font-extrabold transition-all text-[#8B5E3C] hover:bg-amber-900/10 flex items-center justify-center gap-2">
+                    <span>📊</span> Upload Excel / CSV
+                </button>
+                <button type="button" id="tabBtnDanger" onclick="switchSocietyDetailsTab('danger')"
+                    class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-sm font-extrabold transition-all text-red-600 hover:bg-red-50 flex items-center justify-center gap-2">
+                    <span>⚠️</span> Delete Residency
+                </button>
+            </div>
+
+            <!-- TAB 1: STRUCTURE & SETUP -->
+            <div id="tabContentStructure" class="space-y-5">
+                <div>
+                    <label class="block text-xs font-black uppercase text-[#8B5E3C] mb-2 tracking-wider">
+                        Residency / Society / Building Name
+                    </label>
+                    <input id="editSocietyName" type="text" maxlength="40" placeholder="e.g. Skyline Heights"
+                        class="p-4 rounded-xl input-field w-full text-lg font-bold">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-black uppercase text-[#8B5E3C] mb-2 tracking-wider">
+                        Number of Blocks (Wings)
+                    </label>
+                    <input id="editBlocks" type="number" min="1" max="26"
+                        oninput="if(this.value.length > 2) this.value = this.value.slice(0,2); generateEditFlatInputs(this.value)"
+                        placeholder="Number of Blocks" class="p-4 rounded-xl input-field w-full text-lg font-bold">
+                </div>
+
+                <!-- Same Flats Toggle Row -->
+                <div id="editSameFlatsToggleRow" style="
+                    display:none; flex-wrap:wrap; align-items:center; gap:12px;
+                    background:rgba(139,94,60,0.07); border:2px solid rgba(139,94,60,0.18);
+                    border-radius:14px; padding:12px 18px;
+                ">
+                    <label style="display:flex; align-items:center; gap:10px; cursor:pointer; flex:1; min-width:200px;">
+                        <div style="position:relative; width:42px; height:22px; flex-shrink:0;">
+                            <input type="checkbox" id="editSameFlatsCheck" onchange="toggleEditSameFlats()"
+                                style="opacity:0; width:0; height:0; position:absolute;">
+                            <span id="editSameFlatsTrack" style="
+                                position:absolute; inset:0; background:#D9C3AE;
+                                border-radius:999px; transition:0.25s; cursor:pointer;
+                            "></span>
+                            <span id="editSameFlatsThumb" style="
+                                position:absolute; left:2px; top:2px; width:18px; height:18px;
+                                background:white; border-radius:50%; transition:0.25s;
+                                box-shadow:0 2px 4px rgba(0,0,0,0.18);
+                            "></span>
+                        </div>
+                        <span id="editSameFlatsLabel" style="font-size:15px; font-weight:800; color:#5B3A29;">
+                            Same flats in all blocks
+                        </span>
+                    </label>
+                    <div id="editGlobalFlatsInputs" style="display:none; gap:10px; width:100%;">
+                        <!-- Populated dynamically based on property type -->
+                    </div>
+                </div>
+
+                <!-- Dynamic block inputs -->
+                <div>
+                    <label class="block text-xs font-black uppercase text-[#8B5E3C] mb-2 tracking-wider">
+                        Block Configuration (Floors, Units &amp; Numbering)
+                    </label>
+                    <div id="editDynamicFlatsContainer" class="grid grid-cols-1 gap-3 max-h-[280px] overflow-y-auto pr-1">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Admin Credentials Section -->
+                <div class="pt-4 border-t border-amber-900/10">
+                    <h4 class="text-sm font-extrabold text-[#8B5E3C] uppercase mb-3 tracking-wide">
+                        🔑 Admin Credentials (Optional Updates)
+                    </h4>
+
+                    <!-- Username row -->
+                    <div class="mb-3">
+                        <label class="block text-xs font-bold text-[#7A6855] mb-1">Admin Username</label>
+                        <input id="editAdminUser" type="text" maxlength="30" placeholder="Admin Username"
+                            class="p-3.5 rounded-xl input-field w-full font-bold">
+                    </div>
+
+                    <!-- Current Password row -->
+                    <div class="mb-3" id="currentPassRow">
+                        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+                            <label class="text-xs font-bold text-[#7A6855]">Current Password</label>
+                            <button type="button" onclick="toggleForgotPassword()" id="forgotPassLink"
+                                style="font-size:11px; font-weight:700; color:#8B5E3C; background:none; border:none; cursor:pointer; text-decoration:underline; padding:0;">
+                                Forgot Password?
+                            </button>
+                        </div>
+                        <div class="pwd-wrapper">
+                            <input id="editCurrPass" type="password" maxlength="30"
+                                placeholder="Enter current password to change it"
+                                oninput="onCurrPassInput()"
+                                class="p-3.5 rounded-xl input-field w-full font-bold" style="padding-right:50px !important;">
+                            <button type="button" class="pwd-eye" onclick="togglePasswordVisibility('editCurrPass', this)" tabindex="-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none;"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Forgot Password panel -->
+                    <div id="forgotPassPanel" style="display:none;" class="mb-3 p-3 rounded-xl border border-amber-900/20 bg-amber-50">
+                        <p class="text-xs font-bold text-[#8B5E3C] mb-2">🔓 Forgot Password — Verify your username to unlock new password field</p>
+                        <div style="display:flex; gap:8px; align-items:center;">
+                            <input id="forgotUsernameInput" type="text" maxlength="30" placeholder="Enter your admin username"
+                                class="p-3 rounded-xl input-field font-bold" style="flex:1; min-width:0;">
+                            <button type="button" onclick="verifyForgotUsername()"
+                                style="height:46px; padding:0 16px; border-radius:12px; background:#8B5E3C; color:white; font-weight:800; font-size:13px; border:none; cursor:pointer; white-space:nowrap;">
+                                Verify
+                            </button>
+                        </div>
+                        <p id="forgotVerifyMsg" style="display:none; margin-top:6px; font-size:11px; font-weight:700;"></p>
+                    </div>
+
+                    <!-- New Password row (disabled until unlocked) -->
+                    <div id="newPassRow">
+                        <label class="block text-xs font-bold text-[#7A6855] mb-1">
+                            New Password
+                            <span style="font-weight:400; opacity:0.65;">(leave blank to keep current)</span>
+                        </label>
+                        <div class="pwd-wrapper">
+                            <input id="editAdminPass" type="password" maxlength="30"
+                                placeholder="Enter new password"
+                                class="p-3.5 rounded-xl input-field w-full font-bold"
+                                style="padding-right:50px !important; opacity:0.5; cursor:not-allowed;"
+                                disabled
+                                title="Enter your current password first (or verify via Forgot Password)">
+                            <button type="button" class="pwd-eye" onclick="togglePasswordVisibility('editAdminPass', this)" tabindex="-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none;"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
+                        </div>
+                        <p id="newPassHint" class="text-xs mt-1" style="color:#8B5E3C; opacity:0.7;">
+                            Enter your current password above (or use Forgot Password) to enable this field.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="pt-3">
+                    <button id="saveSocietyDetailsBtn" type="button" onclick="saveSocietyDetails()" style="
+                        width:100%; height:54px; border:none; border-radius:14px;
+                        background:linear-gradient(135deg,#8B5E3C,#C08A5B);
+                        color:white; font-size:17px; font-weight:900; cursor:pointer;
+                        box-shadow:0 8px 24px rgba(139,94,60,0.25);
+                        display:flex; align-items:center; justify-content:center; gap:8px;
+                    ">
+                        <span>💾</span> Save Building Details
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAB 2: EXCEL / CSV UPLOAD -->
+            <div id="tabContentUpload" class="space-y-5 hidden">
+                <div class="p-4 rounded-2xl bg-amber-900/5 border border-amber-900/10">
+                    <h4 class="text-base font-extrabold text-[#8B5E3C] mb-1">
+                        📥 Download Pre-filled Template
+                    </h4>
+                    <p class="text-xs text-[#7A6855] font-semibold mb-3">
+                        Download a sample spreadsheet already pre-configured with all your current blocks and flat numbers. Fill in the owner names, phones, and tenant info, then upload it below.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <button type="button" onclick="downloadSampleTemplate('xlsx')"
+                            class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md flex items-center gap-2 transition">
+                            <span>📗</span> Download Excel (.xlsx)
+                        </button>
+                        <button type="button" onclick="downloadSampleTemplate('csv')"
+                            class="px-4 py-2.5 rounded-xl bg-amber-800 hover:bg-amber-900 text-white font-bold text-xs shadow-md flex items-center gap-2 transition">
+                            <span>📄</span> Download CSV (.csv)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Drag & Drop Upload Zone -->
+                <div>
+                    <label class="block text-xs font-black uppercase text-[#8B5E3C] mb-2 tracking-wider">
+                        Upload Excel (.xlsx, .xls) or CSV File
+                    </label>
+                    <div id="bulkUploadDropZone" style="
+                        border: 2px dashed rgba(139,94,60,0.35);
+                        background: rgba(255,255,255,0.7);
+                        border-radius: 18px;
+                        padding: 28px 20px;
+                        text-align: center;
+                        cursor: pointer;
+                        transition: 0.2s ease;
+                    " onclick="document.getElementById('bulkExcelFileInput').click()"
+                       onmouseover="this.style.borderColor='#8B5E3C'; this.style.background='rgba(139,94,60,0.04)';"
+                       onmouseout="this.style.borderColor='rgba(139,94,60,0.35)'; this.style.background='rgba(255,255,255,0.7)';">
+                        <input type="file" id="bulkExcelFileInput" accept=".xlsx, .xls, .csv" class="hidden" onchange="handleExcelUpload(event)">
+                        <div style="font-size: 42px; margin-bottom: 8px;">📂</div>
+                        <p id="bulkFileStatusText" class="text-sm font-bold text-[#3E2C1C]">
+                            Click or drag &amp; drop an Excel or CSV file here
+                        </p>
+                        <p class="text-xs text-[#7A6855] mt-1 font-semibold">
+                            Supports .xlsx, .xls, and .csv files. Columns: Block, Flat, Owner Name, Phone, Is Rental, Tenant Name, Tenant Phone, Username, Amount
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Live Preview Table -->
+                <div id="bulkPreviewContainer" class="hidden space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-sm font-extrabold text-[#8B5E3C] uppercase tracking-wide flex items-center gap-2">
+                            <span>👁️</span> Data Preview (<span id="bulkParsedCount">0</span> rows found)
+                        </h4>
+                        <span id="bulkValidationSummary" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
+                            Ready to apply
+                        </span>
+                    </div>
+
+                    <div class="overflow-x-auto max-h-[300px] rounded-2xl border border-amber-900/15 bg-white/90">
+                        <table class="w-full text-xs text-left">
+                            <thead class="bg-amber-900/10 text-[#8B5E3C] font-extrabold uppercase sticky top-0">
+                                <tr>
+                                    <th class="p-3">Unit</th>
+                                    <th class="p-3">Owner Name</th>
+                                    <th class="p-3">Phone</th>
+                                    <th class="p-3">Rental?</th>
+                                    <th class="p-3">Tenant Details</th>
+                                    <th class="p-3">Username</th>
+                                    <th class="p-3">Amount</th>
+                                    <th class="p-3 text-center">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bulkImportPreviewBody" class="divide-y divide-amber-900/10 font-bold">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <button id="bulkApplyBtn" type="button" onclick="applyBulkImport()" style="
+                        width:100%; height:54px; border:none; border-radius:14px;
+                        background:linear-gradient(135deg,#10B981,#047857);
+                        color:white; font-size:17px; font-weight:900; cursor:pointer;
+                        box-shadow:0 8px 24px rgba(16,185,129,0.25);
+                        display:flex; align-items:center; justify-content:center; gap:8px;
+                    ">
+                        <span>⚡</span> Fill &amp; Save All Flats from File
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAB 3: DANGER ZONE (DELETE SOCIETY) -->
+            <div id="tabContentDanger" class="space-y-4 hidden">
+                <div class="p-5 rounded-2xl bg-red-500/10 border-2 border-red-500/30">
+                    <div class="flex items-start gap-3 mb-3">
+                        <span style="font-size:30px;">⚠️</span>
+                        <div>
+                            <h4 class="text-lg font-black text-red-700">
+                                Permanent Deletion of this Residency
+                            </h4>
+                            <p class="text-xs sm:text-sm text-red-900 font-semibold mt-1 leading-relaxed">
+                                Deleting this residency will permanently remove all associated blocks, units, resident profiles, tenant records, maintenance payment histories, expenses, and notices. Once deleted, this action <strong class="font-extrabold underline">cannot</strong> be undone.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t border-red-300">
+                        <label class="block text-xs font-bold text-red-800 mb-2">
+                            To confirm, please enter the society name: <strong id="deleteSocietyConfirmPrompt" class="text-red-950 font-black"></strong>
+                        </label>
+                        <input id="deleteSocietyInput" type="text" placeholder="Type society name to confirm deletion"
+                            class="p-3.5 rounded-xl input-field w-full font-bold text-sm border-red-300 focus:border-red-600 mb-4">
+
+                        <button id="deleteSocietyBtn" type="button" onclick="deleteCurrentSociety()" style="
+                            width:100%; height:52px; border:none; border-radius:14px;
+                            background:linear-gradient(135deg,#DC2626,#991B1B);
+                            color:white; font-size:16px; font-weight:900; cursor:pointer;
+                            box-shadow:0 8px 20px rgba(220,38,38,0.3);
+                            display:flex; align-items:center; justify-content:center; gap:8px;
+                        ">
+                            <span>🗑️</span> <span id="societyDetailsDeleteBtnText">Delete Residency</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="committeeModal" class="hidden fixed inset-0 flex items-center justify-center z-[110] p-4">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-lg modal-backdrop" onclick="toggleCommitteeModal()"></div>
+        <div class="card-bg w-full max-w-md p-6 rounded-[30px] relative border-amber-400/20 flex flex-col max-h-[90vh]" style="overflow-y: auto;">
+            <h3 class="text-lg font-bold mb-4" style="color:#8B5E3C;">
+                Committee
+            </h3>
+            <div id="committeeListView" class="space-y-4 max-h-[300px] overflow-y-auto pr-2"></div>
+            <div id="adminCommitteeSection" class="hidden mt-5 pt-4 border-t border-amber-900/10">
+                <input id="commName" maxlength="30" oninput="updateCommitteeButton()" placeholder="Name"
+                    class="p-2.5 input-field rounded-lg w-full mb-2" style="font-size:14px; font-weight:700;">
+
+                <input id="commRole" maxlength="30" oninput="updateCommitteeButton()"
+                    placeholder="Role (Secretary, Chairman...)" class="p-2.5 input-field rounded-lg w-full mb-2" style="font-size:14px; font-weight:700;">
+
+                <input id="commPhone" maxlength="10" oninput="updateCommitteeButton()" placeholder="Phone"
+                    class="p-2.5 input-field rounded-lg w-full mb-3" style="font-size:14px; font-weight:700;">
+
+                <button id="addMemberBtn" onclick="saveCommitteeMember()" style="
+                    width:100%;
+                    background:linear-gradient(135deg,#D97706,#F59E0B);
+                    color:white;
+                    padding:10px;
+                    border-radius:10px;
+                    font-size:14px;
+                    font-weight:900;
+                    border:none;
+                    cursor:pointer;
+                    box-shadow:0 6px 16px rgba(217,119,6,0.22);
+                    letter-spacing:0.5px;
+                ">
+                    Add Member
+                </button>
+            </div>
+            <button onclick="toggleCommitteeModal()" style="
+                width:100%;
+                color:#7A6855;
+                font-size:14px;
+                font-weight:800;
+                margin-top:10px;
+                background:none;
+                border:none;
+                cursor:pointer;
+            ">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <div id="bankModal" class="hidden fixed inset-0 flex items-center justify-center z-[100] p-4">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-md modal-backdrop" onclick="toggleBankModal()"></div>
+        <div class="card-bg w-full max-w-xs p-4 rounded-[24px] relative flex flex-col max-h-[90vh]" style="overflow-y: auto;">
+            <h3 class="text-base font-bold text-[#8B5E3C] mb-2 text-center">Bank Account Info</h3>
+            <div id="bankView" class="bg-amber-900/5 p-3 rounded-xl mb-2 text-center border border-amber-900/10">
+                <img id="qrPreview" src="" alt="QR"
+                    class="mx-auto hidden mb-2 max-w-[70px] max-h-[70px] border-2 border-cyan-400 rounded-lg">
+                <p id="vBank" class="text-[#3E2C1C] font-bold text-sm">-</p>
+                <p id="vAcc" class="text-[#8B5E3C] font-mono text-xs">-</p>
+                <p id="vIfsc" class="text-[#7A6855] font-mono text-[11px] uppercase">-</p>
+            </div>
+            <div id="adminBankSection" class="hidden space-y-1.5">
+                <input id="ebank" maxlength="30" placeholder="Account Name" class="w-full p-2 input-field rounded-md text-xs">
+                <input id="eacc" maxlength="20" placeholder="Account Number" class="w-full p-2 input-field rounded-md text-xs">
+                <input id="eifsc" maxlength="11" placeholder="IFSC" class="w-full p-2 input-field rounded-md text-xs">
+                <input type="file" id="eqr" class="text-[11px] text-[#7A6855] mt-1">
+                <button onclick="saveBank()"
+                    class="w-full bg-emerald-600 py-2 rounded-md font-bold mt-1.5 uppercase tracking-wider text-xs">Update
+                    Details</button>
+            </div>
+            <button onclick="toggleBankModal()" class="w-full text-[#7A6855] text-sm mt-2">Close</button>
+        </div>
+    </div>
+
+    <div id="rulesPage" class="hidden fixed inset-0 z-[300] bg-[#f8f5f0] overflow-y-auto">
+
+        <div class="max-w-6xl mx-auto p-8">
+
+            <div class="flex justify-between items-center mb-8">
+                <h1 style="font-size:37px;font-weight:900;color:#8B5E3C;">
+                    Society Rules & Regulations
+                </h1>
+
+                <button onclick="toggleRulesPage()" style="
+                background:#8B5E3C;
+                color:white;
+                border:none;
+                border-radius:16px;
+                font-size:24px;
+                font-weight:900;
+                padding:16px 28px;
+            ">
+                    Back
+                </button>
+            </div>
+
+            <div id="adminRulesForm" class="card-bg p-6 rounded-3xl mb-8">
+                <input id="ruleTitle" maxlength="50" class="input-field p-4 rounded-xl mb-4" placeholder="Rule Title">
+
+                <textarea id="ruleDetails" maxlength="300" class="input-field p-4 rounded-xl mb-4"
+                    placeholder="Rule Details" style="height:140px;font-size:22px;font-weight:700;"></textarea>
+
+                <button onclick="saveRule()" style="
+                background:linear-gradient(135deg,#8B5E3C,#C08A5B);
+                color:white;
+                border:none;
+                border-radius:16px;
+                font-size:24px;
+                font-weight:900;
+                padding:16px 30px;
+            ">
+                    Save Rule
+                </button>
+            </div>
+
+            <div id="rulesList" class="space-y-5"></div>
+
+        </div>
+    </div>
+    <div id="noticePage" class="hidden fixed inset-0 z-[350] overflow-y-auto" style="background:#f2ede8;">
+
+        <div style="max-width:860px; margin:0 auto; padding:32px 20px;">
+
+            <!-- Header -->
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+                <div style="display:flex; align-items:center; gap:14px;">
+                    <span style="
+                        width:57px; height:57px;
+                        background:#8B5E3C;
+                        border-radius:14px;
+                        display:flex; align-items:center; justify-content:center;
+                        font-size:40px !important;
+                        flex-shrink:0;
+                        box-shadow:0 4px 14px rgba(139,94,60,0.35);
+                    ">📢</span>
+                    <div>
+                        <h1 style="font-size:24px; font-weight:900; color:#1a1a1a; margin:0 0 2px 0; letter-spacing:-0.3px;">Society Notices</h1>
+                        <p style="font-size:19px; font-weight:600; color:#8B5E3C; margin:0;">Keep your community informed</p>
+                    </div>
+                </div>
+                <button onclick="toggleNoticePage()" style="
+                    background:white;
+                    color:#1a1a1a;
+                    border:1.5px solid #e0d8d0;
+                    border-radius:10px;
+                    font-size:14px;
+                    font-weight:800;
+                    padding:9px 18px;
+                    cursor:pointer;
+                    display:inline-flex;
+                    align-items:center;
+                    gap:6px;
+                ">← Back</button>
+            </div>
+
+            <!-- Add New Notice button (admin toggle) -->
+            <div id="adminNoticeForm" style="margin-bottom:20px;">
+                <button onclick="toggleNoticeFormPanel()" style="
+                    width:100%;
+                    background:#8B5E3C;
+                    color:white;
+                    border:none;
+                    border-radius:14px;
+                    font-size:15px;
+                    font-weight:800;
+                    padding:16px 24px;
+                    cursor:pointer;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                    gap:8px;
+                    letter-spacing:0.3px;
+                ">+ Add New Notice</button>
+
+                <!-- Collapsible form panel -->
+                <div id="noticeFormPanel" style="display:none; background:white; border-radius:14px; padding:22px 24px; margin-top:12px; box-shadow:0 1px 6px rgba(0,0,0,0.06);">
+                    <div style="margin-bottom:14px;">
+                        <label style="display:block; font-size:12px; font-weight:800; color:#3a2a1a; margin-bottom:6px; letter-spacing:0.2px;">Notice Title</label>
+                        <input id="noticeTitle" maxlength="50"
+                            placeholder="e.g., Water supply cut on Sunday"
+                            style="
+                                width:100%; box-sizing:border-box;
+                                border:1.5px solid #e8e0d8;
+                                border-radius:10px;
+                                padding:11px 14px;
+                                font-size:13px;
+                                font-weight:600;
+                                color:#1a1a1a;
+                                background:#fdfcfb;
+                                outline:none;
+                                font-family:inherit;
+                            ">
+                    </div>
+                    <div style="margin-bottom:18px;">
+                        <label style="display:block; font-size:12px; font-weight:800; color:#3a2a1a; margin-bottom:6px; letter-spacing:0.2px;">Notice Details</label>
+                        <textarea id="noticeDetails" maxlength="400"
+                            placeholder="Add details about this notice..."
+                            style="
+                                width:100%; box-sizing:border-box;
+                                border:1.5px solid #e8e0d8;
+                                border-radius:10px;
+                                padding:12px 14px;
+                                font-size:13px;
+                                font-weight:600;
+                                color:#1a1a1a;
+                                background:#fdfcfb;
+                                outline:none;
+                                font-family:inherit;
+                                height:110px;
+                                resize:vertical;
+                            "></textarea>
+                    </div>
+                    <div style="display:flex; gap:10px;">
+                        <button onclick="addNotice()" style="
+                            background:#8B5E3C;
+                            color:white;
+                            border:none;
+                            border-radius:10px;
+                            font-size:14px;
+                            font-weight:800;
+                            padding:11px 22px;
+                            cursor:pointer;
+                        ">Save Notice</button>
+                        <button onclick="toggleNoticeFormPanel()" style="
+                            background:white;
+                            color:#7A6855;
+                            border:1.5px solid #e0d8d0;
+                            border-radius:10px;
+                            font-size:14px;
+                            font-weight:800;
+                            padding:11px 18px;
+                            cursor:pointer;
+                        ">Cancel</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notice List -->
+            <div id="noticeList"></div>
+
+        </div>
+    </div>
+    <div id="expensePage" class="hidden fixed inset-0 z-[360] overflow-y-auto" style="background:#f2ede8;">
+
+        <div style="max-width:860px; margin:0 auto; padding:32px 20px;">
+
+            <!-- Header -->
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:28px;">
+                <h1 style="font-size:28px;font-weight:900;color:#5C3A1E; letter-spacing:-0.3px;">Society Expenditure</h1>
+                <button onclick="toggleExpensePage()" style="
+                    background:#8B5E3C;
+                    color:white;
+                    border:none;
+                    border-radius:12px;
+                    font-size:15px;
+                    font-weight:800;
+                    padding:10px 22px;
+                    cursor:pointer;
+                    letter-spacing:0.3px;
+                ">← Back</button>
+            </div>
+
+            <!-- Stat Cards -->
+            <div id="expenseDashboard" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px;">
+
+                <div style="background:white; border-radius:18px; padding:22px 24px; box-shadow:0 1px 6px rgba(0,0,0,0.06); position:relative; overflow:hidden;">
+                    <div style="position:absolute;top:-18px;right:-18px;width:80px;height:80px;background:#f2ede8;border-radius:50%;opacity:0.8;"></div>
+                    <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px;">
+                        <span style="font-size:15px; color:#8B5E3C;">📅</span>
+                        <span style="font-size:13px; font-weight:700; color:#8B5E3C; letter-spacing:0.2px;">Monthly Expenditure</span>
+                    </div>
+                    <p id="expenseMonthlyTotal" style="font-size:30px; font-weight:900; color:#1a1a1a; margin:0 0 4px 0; letter-spacing:-0.5px;">₹0</p>
+                    <p style="font-size:12px; font-weight:600; color:#8B5E3C; margin:0;">Current month spending</p>
+                </div>
+
+                <div style="background:white; border-radius:18px; padding:22px 24px; box-shadow:0 1px 6px rgba(0,0,0,0.06); position:relative; overflow:hidden;">
+                    <div style="position:absolute;top:-18px;right:-18px;width:80px;height:80px;background:#f2ede8;border-radius:50%;opacity:0.8;"></div>
+                    <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px;">
+                        <span style="font-size:15px; color:#8B5E3C;">📈</span>
+                        <span style="font-size:13px; font-weight:700; color:#8B5E3C; letter-spacing:0.2px;">Yearly Expenditure</span>
+                    </div>
+                    <p id="expenseYearlyTotal" style="font-size:30px; font-weight:900; color:#1a1a1a; margin:0 0 4px 0; letter-spacing:-0.5px;">₹0</p>
+                    <p style="font-size:12px; font-weight:600; color:#8B5E3C; margin:0;">Total spending this year</p>
+                </div>
+
+            </div>
+
+            <!-- Add New Expenditure Form -->
+            <div id="adminExpenseForm" style="background:white; border-radius:18px; padding:26px 28px; box-shadow:0 1px 6px rgba(0,0,0,0.06); margin-bottom:20px;">
+
+                <div style="margin-bottom:20px;">
+                    <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                        <span style="font-size:16px; color:#8B5E3C; font-weight:800;">+</span>
+                        <h2 style="font-size:17px; font-weight:800; color:#1a1a1a; margin:0;">Add New Expenditure</h2>
+                    </div>
+                    <p style="font-size:12px; color:#8B5E3C; margin:0; font-weight:600;">Record a new expense for the society</p>
+                </div>
+
+                <!-- Title + Amount Row -->
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:800; color:#3a2a1a; margin-bottom:6px; letter-spacing:0.2px;">Expenditure Title</label>
+                        <input id="expenseTitle" maxlength="40"
+                            placeholder="e.g., Maintenance, Security, Utilities"
+                            style="
+                                width:100%; box-sizing:border-box;
+                                border:1.5px solid #e8e0d8;
+                                border-radius:10px;
+                                padding:11px 14px;
+                                font-size:13px;
+                                font-weight:600;
+                                color:#1a1a1a;
+                                background:#fdfcfb;
+                                outline:none;
+                                font-family:inherit;
+                            ">
+                    </div>
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:800; color:#3a2a1a; margin-bottom:6px; letter-spacing:0.2px;">Amount</label>
+                        <div style="position:relative; display:flex; align-items:center;">
+                            <span style="position:absolute; left:12px; font-size:15px; font-weight:800; color:#5C3A1E; pointer-events:none; line-height:1;">₹</span>
+                            <input id="expenseAmount" type="number" min="0" max="99999999" oninput="if(this.value.length>8)this.value=this.value.slice(0,8);"
+                                placeholder="0"
+                                style="
+                                    width:100%; box-sizing:border-box;
+                                    border:1.5px solid #e8e0d8;
+                                    border-radius:10px;
+                                    padding:11px 14px 11px 36px !important;
+                                    font-size:13px;
+                                    font-weight:600;
+                                    color:#1a1a1a;
+                                    background:#fdfcfb;
+                                    outline:none;
+                                    font-family:inherit;
+                                ">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Details -->
+                <div style="margin-bottom:20px;">
+                    <label style="display:block; font-size:12px; font-weight:800; color:#3a2a1a; margin-bottom:6px; letter-spacing:0.2px;">Expenditure Details</label>
+                    <textarea id="expenseDetails" maxlength="350"
+                        placeholder="Add any additional details about this expenditure..."
+                        style="
+                            width:100%; box-sizing:border-box;
+                            border:1.5px solid #e8e0d8;
+                            border-radius:10px;
+                            padding:12px 14px;
+                            font-size:13px;
+                            font-weight:600;
+                            color:#1a1a1a;
+                            background:#fdfcfb;
+                            outline:none;
+                            font-family:inherit;
+                            height:110px;
+                            resize:vertical;
+                        "></textarea>
+                </div>
+
+                <button onclick="saveExpense()" style="
+                    background:#8B5E3C;
+                    color:white;
+                    border:none;
+                    border-radius:10px;
+                    font-size:14px;
+                    font-weight:800;
+                    padding:12px 22px;
+                    cursor:pointer;
+                    letter-spacing:0.3px;
+                    display:inline-flex;
+                    align-items:center;
+                    gap:6px;
+                ">+ Save Expenditure</button>
+
+            </div>
+
+            <!-- Recent Expenditures Header -->
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <h2 style="font-size:16px; font-weight:900; color:#1a1a1a; margin:0;">Recent Expenditures</h2>
+                <span id="expenseCount" style="font-size:12px; font-weight:700; color:#8B5E3C;">0 records</span>
+            </div>
+
+            <!-- Expense List -->
+            <div id="expenseList"></div>
+
+        </div>
+
+    </div>
+    <div id="complaintPage" class="hidden fixed inset-0 z-[370] overflow-y-auto" style="background:#f2ede8;">
+
+        <div style="max-width:760px; margin:0 auto; padding:32px 20px;">
+
+            <!-- Header -->
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:28px;">
+                <div style="display:flex; align-items:center; gap:14px;">
+                    <span style="
+                        width:57px; height:57px;
+                        background:#8B5E3C;
+                        border-radius:14px;
+                        display:flex; align-items:center; justify-content:center;
+                        font-size:40px !important;
+                        flex-shrink:0;
+                        box-shadow:0 4px 14px rgba(139,94,60,0.35);
+                    ">💬</span>
+                    <div>
+                        <h1 style="font-size:24px; font-weight:900; color:#1a1a1a; margin:0 0 2px 0; letter-spacing:-0.3px;">Society Complaints</h1>
+                        <p style="font-size:13px; font-weight:600; color:#8B5E3C; margin:0;">Submit your concerns and we'll address them promptly</p>
+                    </div>
+                </div>
+                <button onclick="closeComplaintPage()" style="
+                    background:white;
+                    color:#1a1a1a;
+                    border:1.5px solid #e0d8d0;
+                    border-radius:10px;
+                    font-size:14px;
+                    font-weight:800;
+                    padding:9px 18px;
+                    cursor:pointer;
+                    display:inline-flex;
+                    align-items:center;
+                    gap:6px;
+                ">← Back</button>
+            </div>
+
+            <!-- Form Card -->
+            <div style="background:white; border-radius:20px; padding:28px 28px 24px; box-shadow:0 1px 8px rgba(0,0,0,0.07); margin-bottom:24px;">
+
+                <!-- Card Header -->
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+                    <span style="font-size:24px;">📄</span>
+                    <h2 style="font-size:23px; font-weight:900; color:#1a1a1a; margin:0;">New Complaint</h2>
+                </div>
+                <p style="font-size:18px; font-weight:600; color:#8B5E3C; margin:0 0 22px 0;">Please fill in all the details below. Your complaint will be reviewed within 24-48 hours.</p>
+
+                <!-- Complaint Title -->
+                <div style="margin-bottom:16px;">
+                    <label style="display:block; font-size:19px; font-weight:800; color:#1a1a1a; margin-bottom:8px;">Complaint Title</label>
+                    <input id="complaintTitle" type="text" maxlength="40"
+                        placeholder="Brief summary of your complaint"
+                        style="
+                            width:100%; box-sizing:border-box;
+                            border:1.5px solid #ede6dc;
+                            border-radius:12px;
+                            padding:13px 16px;
+                            font-size:19px;
+                            font-weight:600;
+                            color:#1a1a1a;
+                            background:#faf7f4;
+                            outline:none;
+                            font-family:inherit;
+                        ">
+                </div>
+
+                <!-- Flat Number -->
+                <div style="margin-bottom:16px;">
+                    <label style="display:block; font-size:19px; font-weight:800; color:#1a1a1a; margin-bottom:8px;" id="complaintFlatLabel">Flat Number</label>
+                    <input id="complaintFlat" maxlength="5"
+                        placeholder="e.g. A-101, B-205"
+                        style="
+                            width:100%; box-sizing:border-box;
+                            border:1.5px solid #ede6dc;
+                            border-radius:12px;
+                            padding:13px 16px;
+                            font-size:19px;
+                            font-weight:600;
+                            color:#1a1a1a;
+                            background:#faf7f4;
+                            outline:none;
+                            font-family:inherit;
+                        ">
+                </div>
+
+                <!-- Complaint Details -->
+                <div style="margin-bottom:8px;">
+                    <label style="display:block; font-size:19px; font-weight:800; color:#1a1a1a; margin-bottom:8px;">Complaint Details</label>
+                    <textarea id="complaintDetails" maxlength="300"
+                        placeholder="Please describe your complaint in detail. Include relevant dates, times, and any other information that might help us address your concern..."
+                        style="
+                            width:100%; box-sizing:border-box;
+                            border:1.5px solid #ede6dc;
+                            border-radius:12px;
+                            padding:13px 16px;
+                            font-size:19px;
+                            font-weight:600;
+                            color:#1a1a1a;
+                            background:#faf7f4;
+                            outline:none;
+                            font-family:inherit;
+                            height:130px;
+                            resize:vertical;
+                            line-height:1.6;
+                        "></textarea>
+                    <p style="font-size:17px; font-weight:600; color:#8B5E3C; margin:6px 0 20px 0;">Be as specific as possible to help us resolve your issue faster.</p>
+                </div>
+
+                <!-- Submit Button -->
+                <button onclick="saveComplaint()" style="
+                    width:100%;
+                    background:#8B5E3C;
+                    color:white;
+                    border:none;
+                    border-radius:12px;
+                    font-size:15px;
+                    font-weight:800;
+                    padding:16px 24px;
+                    cursor:pointer;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                    gap:8px;
+                    letter-spacing:0.3px;
+                ">✈ Submit Complaint</button>
+
+            </div>
+
+
+
+            <!-- Complaint List -->
+            <div id="complaintList"></div>
+
+        </div>
+    </div>
+
+
+
+    <div id="rowHoverTooltip">
+        Click to edit details
+    </div>
+    <div id="expenseHoverTooltip">
+        Click to see all expenditure
+    </div>
+    <button id="floatingComplaintBtn" type="button" onclick="openComplaintPage()">
+        <span>🛠️</span>
+        <span class="floating-text">Complaints</span>
+    </button>
+
+    <!-- ==================== RESIDENT FORGOT PASSWORD MODAL ==================== -->
+    <div id="residentForgotModal" class="hidden fixed inset-0 z-[500] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-md modal-backdrop" onclick="closeResidentForgotModal()"></div>
+        <div class="card-bg relative w-full max-w-xl p-10 rounded-[40px] shadow-2xl border border-amber-800/20">
+
+            <!-- Close Button -->
+            <button onclick="closeResidentForgotModal()" style="
+                position:absolute; top:20px; right:20px;
+                width:44px; height:44px; border-radius:50%;
+                background:#8B5E3C; color:white;
+                font-size:22px; font-weight:900; border:none;
+                cursor:pointer; display:flex; align-items:center; justify-content:center;
+            ">×</button>
+
+            <!-- Step indicators -->
+            <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:30px;">
+                <div id="rfStep1Dot"
+                    style="width:12px;height:12px;border-radius:50%;background:#8B5E3C;transition:0.3s;"></div>
+                <div id="rfStep2Dot" style="width:8px;height:8px;border-radius:50%;background:#D2B48C;transition:0.3s;">
+                </div>
+                <div id="rfStep3Dot" style="width:8px;height:8px;border-radius:50%;background:#D2B48C;transition:0.3s;">
+                </div>
+            </div>
+
+            <h2 style="font-size:36px;font-weight:900;color:#8B5E3C;text-align:center;margin-bottom:8px;">
+                Forgot Password
+            </h2>
+            <p id="rfStepLabel"
+                style="font-size:20px;color:#7A6855;text-align:center;margin-bottom:28px;font-weight:600;">
+                Step 1: Verify your identity
+            </p>
+
+            <!-- STEP 1: Society, Flat, Phone -->
+            <div id="rfStep1">
+                <div style="margin-bottom:16px;">
+                    <input id="rfSociety" type="text" maxlength="40" placeholder="Society Name" class="input-field"
+                        style="
+                        width:100%; height:72px; padding:18px 22px;
+                        border-radius:18px; font-size:26px; font-weight:700;
+                    ">
+                    <p id="rfSocietyErr"
+                        style="color:#DC2626;font-size:18px;font-weight:700;margin-top:6px;display:none;"></p>
+                </div>
+                <div style="margin-bottom:16px;">
+                    <input id="rfFlat" type="text" maxlength="6" placeholder="Flat Number (e.g. A-1)"
+                        class="input-field" style="
+                        width:100%; height:72px; padding:18px 22px;
+                        border-radius:18px; font-size:26px; font-weight:700;
+                    ">
+                    <p id="rfFlatErr" style="color:#DC2626;font-size:18px;font-weight:700;margin-top:6px;display:none;">
+                    </p>
+                </div>
+                <div style="margin-bottom:24px;">
+                    <input id="rfPhone" type="text" maxlength="10" placeholder="Registered Phone Number"
+                        class="input-field" style="
+                        width:100%; height:72px; padding:18px 22px;
+                        border-radius:18px; font-size:26px; font-weight:700;
+                    " oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+                    <p id="rfPhoneErr"
+                        style="color:#DC2626;font-size:18px;font-weight:700;margin-top:6px;display:none;"></p>
+                </div>
+                <button id="rfSendOtpBtn" onclick="rfSendOtp()" style="
+                    width:100%; height:72px; border:none; border-radius:18px;
+                    background:linear-gradient(135deg,#8B5E3C,#C08A5B);
+                    color:white; font-size:26px; font-weight:900; cursor:pointer;
+                    box-shadow:0 10px 28px rgba(139,94,60,0.28); transition:0.25s;
+                ">Send OTP</button>
+                <p id="rfStep1GeneralErr"
+                    style="color:#DC2626;font-size:20px;font-weight:700;margin-top:14px;display:none;text-align:center;">
+                </p>
+            </div>
+
+            <!-- STEP 2: OTP verification -->
+            <div id="rfStep2" class="hidden">
+                <p style="text-align:center;font-size:20px;color:#7A6855;font-weight:600;margin-bottom:20px;">
+                    A 6-digit code has been sent to your phone number.
+                </p>
+                <div style="margin-bottom:24px;">
+                    <input id="rfOtp" type="text" maxlength="6" placeholder="Enter 6-digit OTP" class="input-field"
+                        style="
+                        width:100%; height:72px; padding:18px 22px;
+                        border-radius:18px; font-size:30px; font-weight:900;
+                        letter-spacing:8px; text-align:center;
+                    " oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+                </div>
+                <button onclick="rfVerifyOtp()" style="
+                    width:100%; height:72px; border:none; border-radius:18px;
+                    background:linear-gradient(135deg,#8B5E3C,#C08A5B);
+                    color:white; font-size:26px; font-weight:900; cursor:pointer;
+                    box-shadow:0 10px 28px rgba(139,94,60,0.28);
+                ">Verify Code</button>
+                <p id="rfOtpErr"
+                    style="color:#DC2626;font-size:18px;font-weight:700;margin-top:14px;display:none;text-align:center;">
+                </p>
+                <button onclick="rfGoBack(1)" style="
+                    width:100%; background:none; border:none; color:#7A6855;
+                    font-size:22px; font-weight:800; margin-top:14px; cursor:pointer;
+                ">← Go Back</button>
+            </div>
+
+            <!-- STEP 3: New Password -->
+            <div id="rfStep3" class="hidden">
+                <p style="text-align:center;font-size:20px;color:#7A6855;font-weight:600;margin-bottom:20px;">
+                    OTP Verified ✅ Now set your new credentials.
+                </p>
+                <div style="margin-bottom:16px;">
+                    <input id="rfNewUsername" type="text" maxlength="30" placeholder="New Username (Optional)" class="input-field"
+                        style="
+                        width:100%; height:72px; padding:18px 22px;
+                        border-radius:18px; font-size:26px; font-weight:700;
+                    ">
+                    <p id="rfNewUsernameErr"
+                        style="color:#DC2626;font-size:18px;font-weight:700;margin-top:6px;display:none;"></p>
+                </div>
+                <div style="margin-bottom:16px;">
+                    <div class="pwd-wrapper">
+                        <input id="rfNewPass" type="password" maxlength="20" placeholder="New Password" class="input-field"
+                            style="width:100%; height:72px; padding:18px 72px 18px 22px; border-radius:18px; font-size:26px; font-weight:700;">
+                        <button type="button" class="pwd-eye" onclick="togglePasswordVisibility('rfNewPass', this)" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none;"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                    </div>
+                    <p id="rfNewPassErr"
+                        style="color:#DC2626;font-size:18px;font-weight:700;margin-top:6px;display:none;"></p>
+                </div>
+                <div style="margin-bottom:24px;">
+                    <div class="pwd-wrapper">
+                        <input id="rfConfirmPass" type="password" maxlength="20" placeholder="Confirm New Password"
+                            class="input-field" style="width:100%; height:72px; padding:18px 72px 18px 22px; border-radius:18px; font-size:26px; font-weight:700;">
+                        <button type="button" class="pwd-eye" onclick="togglePasswordVisibility('rfConfirmPass', this)" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none;"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                    </div>
+                </div>
+                <button onclick="rfResetPassword()" style="
+                    width:100%; height:72px; border:none; border-radius:18px;
+                    background:linear-gradient(135deg,#8B5E3C,#C08A5B);
+                    color:white; font-size:26px; font-weight:900; cursor:pointer;
+                    box-shadow:0 10px 28px rgba(139,94,60,0.28);
+                ">Reset Password</button>
+                <p id="rfConfirmPassErr"
+                    style="color:#DC2626;font-size:18px;font-weight:700;margin-top:14px;display:none;text-align:center;"></p>
+            </div>
+
+        </div>
+    </div>
+    <!-- ==================== WHATSAPP BLAST MODAL ==================== -->
+    <div id="waBlastModal" class="hidden fixed inset-0 z-[700] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm modal-backdrop" onclick="closeWaBlastModal()"></div>
+        <div class="relative w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl"
+            style="background:#ffffff;max-height:90vh;display:flex;flex-direction:column;border: 1px solid #e2e8f0;">
+
+            <!-- Header -->
+            <div id="waBlastHeader"
+                style="padding:28px 36px 20px;border-bottom:1px solid #f1f5f9;flex-shrink:0;position:relative;">
+                <button onclick="closeWaBlastModal()"
+                    style="position:absolute;top:20px;right:24px;width:36px;height:36px;border-radius:50%;background:transparent;border:none;font-size:22px;cursor:pointer;color:#64748b;display:flex;align-items:center;justify-content:center;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+                <div style="display:flex;align-items:center;gap:16px;">
+                    <div id="waBlastIcon"
+                        style="width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#2b59c3;flex-shrink:0;">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 id="waBlastTitle" style="font-size:24px;font-weight:700;color:#0f172a;margin:0 0 2px;"></h2>
+                        <p id="waBlastSubtitle" style="font-size:14px;font-weight:500;color:#64748b;margin:0;"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scrollable body -->
+            <div style="overflow-y:auto;flex:1;padding:24px 36px;background:#ffffff;">
+
+                <!-- Message Preview -->
+                <div style="margin-bottom:24px;">
+                    <label
+                        style="display:block;font-size:11px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:#94a3b8;margin-bottom:10px;">Message
+                        Preview</label>
+                    <textarea id="waBlastMessage" rows="5"
+                        style="width:100%;border-radius:12px;padding:16px;font-size:15px;font-weight:500;color:#0f172a;border:1px solid #e2e8f0;background:#f8fafc;resize:vertical;line-height:1.5;font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;outline:none;"></textarea>
+                </div>
+
+                <!-- Resident List -->
+                <div>
+                    <label
+                        style="display:block;font-size:11px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:#94a3b8;margin-bottom:12px;">
+                        RECIPIENTS — <span id="waBlastCount">0</span> FOUND
+                    </label>
+                    <div id="waBlastList"
+                        style="display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto;padding-right:4px;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Actions -->
+            <div
+                style="padding:20px 36px 28px;border-top:1px solid #f1f5f9;flex-shrink:0;display:flex;gap:12px;flex-wrap:wrap;background:#ffffff;">
+                <button onclick="copyWaMessage()"
+                    style="flex:1;padding:12px 20px;border-radius:10px;border:1px solid #cbd5e1;background:white;font-size:15px;font-weight:600;color:#0f172a;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background 0.2s;"
+                    onmouseover="this.style.background='#f8fafc'"
+                    onmouseout="this.style.background='#ffffff'">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    Copy Message
+                </button>
+                <button onclick="sendAllBlastIndividually()" id="waBlastSendAllBtn"
+                    style="flex:1;padding:12px 20px;border-radius:10px;border:none;font-size:15px;font-weight:600;color:white;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;background:#2563eb;transition:background 0.2s;"
+                    onmouseover="this.style.background='#1d4ed8'"
+                    onmouseout="this.style.background='#2563eb'">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                    Send All
+                </button>
+                <button onclick="shareWaSummary()" id="waBlastSendBtn"
+                    style="flex:1;padding:12px 20px;border-radius:10px;border:none;font-size:15px;font-weight:600;color:white;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;background:#059669;transition:background 0.2s;"
+                    onmouseover="this.style.background='#047857'"
+                    onmouseout="this.style.background='#059669'">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    Share on WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+
+    <!-- ==================== GLOBAL CONFIRM MODAL ==================== -->
+    <div id="globalConfirmModal" class="hidden fixed inset-0 z-[600] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-md modal-backdrop" onclick="handleConfirm(false)"></div>
+        <div
+            class="card-bg relative w-full max-w-sm p-8 rounded-[32px] shadow-2xl border border-amber-800/20 text-center">
+            <h3 id="confirmMsg"
+                style="font-size:19px;font-weight:800;color:#4A3425;margin-bottom:24px;line-height:1.4;">
+                Are you sure?
+            </h3>
+            <div style="display:flex;gap:12px;justify-content:center;">
+                <button id="confirmCancelBtn" onclick="handleConfirm(false)"
+                    style="flex:1;background:#E5E7EB;color:#4B5563;border:none;border-radius:16px;padding:10px 14px;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:52px;line-height:1.2;">
+                    Cancel
+                </button>
+                <button id="confirmYesBtn" onclick="handleConfirm(true)"
+                    style="flex:1;background:#DC2626;color:white;border:none;border-radius:16px;padding:10px 14px;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(220,38,38,0.25);display:flex;align-items:center;justify-content:center;min-height:52px;line-height:1.2;">
+                    Yes, Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN FORGOT PASSWORD MODAL ==================== -->
+    <div id="adminForgotModal" class="hidden fixed inset-0 z-[500] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-md modal-backdrop" onclick="closeAdminForgotModal()"></div>
+        <div class="card-bg relative w-full max-w-xl p-10 rounded-[40px] shadow-2xl border border-amber-800/20">
+
+            <button onclick="closeAdminForgotModal()" style="
+                position:absolute; top:20px; right:20px;
+                width:44px; height:44px; border-radius:50%;
+                background:#8B5E3C; color:white;
+                font-size:22px; font-weight:900; border:none;
+                cursor:pointer; display:flex; align-items:center; justify-content:center;
+            ">×</button>
+
+            <h2 style="font-size:36px;font-weight:900;color:#8B5E3C;text-align:center;margin-bottom:8px;">
+                Admin Credentials Reset
+            </h2>
+            <p style="font-size:20px;color:#7A6855;text-align:center;margin-bottom:28px;font-weight:600;">
+                Verify your identity then set new credentials
+            </p>
+
+
+            <div style="margin-bottom:16px;">
+                <input id="afUsername" type="text" maxlength="20" placeholder="Current Username" class="input-field"
+                    style="
+                    width:100%; height:72px; padding:18px 22px;
+                    border-radius:18px; font-size:26px; font-weight:700;
+                ">
+                <p id="afUsernameErr" style="color:#DC2626;font-size:18px;font-weight:700;margin-top:6px;display:none;">
+                </p>
+            </div>
+            <div style="margin-bottom:16px;">
+                <input id="afChairmanPhone" type="tel" maxlength="10" placeholder="Chairman Phone Number" class="input-field"
+                    style="
+                    width:100%; height:72px; padding:18px 22px;
+                    border-radius:18px; font-size:26px; font-weight:700;
+                ">
+                <p id="afChairmanPhoneErr" style="color:#DC2626;font-size:18px;font-weight:700;margin-top:6px;display:none;">
+                </p>
+            </div>
+            <!-- Verify Button -->
+            <button id="afVerifyBtn" onclick="afVerifyIdentity()" style="
+                width:100%; height:72px; border:none; border-radius:18px;
+                background:linear-gradient(135deg,#8B5E3C,#C08A5B);
+                color:white; font-size:26px; font-weight:900; cursor:pointer;
+                box-shadow:0 10px 28px rgba(139,94,60,0.28); margin-bottom:16px;
+            ">Verify Identity & Send OTP</button>
+
+            <div id="afOtpSection" style="display:none;">
+                <div style="margin-bottom:16px;">
+                    <input id="afOtp" type="text" maxlength="6"
+                        placeholder="Enter 6-digit OTP" class="input-field" style="
+                    width:100%; height:72px; padding:18px 22px;
+                    border-radius:18px; font-size:26px; font-weight:700; letter-spacing:4px; text-align:center;
+                ">
+                </div>
+                <button id="afConfirmOtpBtn" onclick="afVerifyOtp()" style="
+                    width:100%; height:72px; border:none; border-radius:18px;
+                    background:linear-gradient(135deg,#8B5E3C,#C08A5B);
+                    color:white; font-size:26px; font-weight:900; cursor:pointer;
+                    box-shadow:0 10px 28px rgba(139,94,60,0.28); margin-bottom:16px;
+                ">Confirm Code</button>
+                <p id="afOtpErr"
+                    style="color:#DC2626;font-size:18px;font-weight:700;margin-top:2px;margin-bottom:16px;display:none;text-align:center;"></p>
+            </div>
+
+            <div id="afNewCredentialsSection" style="display:none;">
+                <!-- Divider -->
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+                    <div style="flex:1;height:1px;background:#D2B48C;"></div>
+                    <span style="color:#8B5E3C;font-size:18px;font-weight:700;">New Credentials</span>
+                    <div style="flex:1;height:1px;background:#D2B48C;"></div>
+                </div>
+                <div style="margin-bottom:16px;">
+                    <input id="afNewUsername" type="text" maxlength="20"
+                        placeholder="New Username (leave blank to keep same)" class="input-field" style="
+                    width:100%; height:72px; padding:18px 22px;
+                    border-radius:18px; font-size:24px; font-weight:700;
+                ">
+                    <p id="afNewUsernameErr"
+                        style="color:#DC2626;font-size:18px;font-weight:700;margin-top:6px;display:none;"></p>
+                </div>
+                <div style="margin-bottom:16px;">
+                    <div class="pwd-wrapper">
+                        <input id="afNewPass" type="password" maxlength="20" placeholder="New Password" class="input-field"
+                            style="width:100%; height:72px; padding:18px 72px 18px 22px; border-radius:18px; font-size:26px; font-weight:700;">
+                        <button type="button" class="pwd-eye" onclick="togglePasswordVisibility('afNewPass', this)" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none;"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                    </div>
+                    <p id="afNewPassErr"
+                        style="color:#DC2626;font-size:18px;font-weight:700;margin-top:6px;display:none;">
+                    </p>
+                </div>
+                <div style="margin-bottom:24px;">
+                    <div class="pwd-wrapper">
+                        <input id="afConfirmPass" type="password" maxlength="20" placeholder="Confirm New Password"
+                            class="input-field" style="width:100%; height:72px; padding:18px 72px 18px 22px; border-radius:18px; font-size:26px; font-weight:700;">
+                        <button type="button" class="pwd-eye" onclick="togglePasswordVisibility('afConfirmPass', this)" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none;"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                    </div>
+                    <p id="afConfirmPassErr"
+                        style="color:#DC2626;font-size:18px;font-weight:700;margin-top:6px;display:none;"></p>
+                </div>
+                <button onclick="afResetPassword()" style="
+                width:100%; height:72px; border:none; border-radius:18px;
+                background:linear-gradient(135deg,#8B5E3C,#C08A5B);
+                color:white; font-size:26px; font-weight:900; cursor:pointer;
+                box-shadow:0 10px 28px rgba(139,94,60,0.28);
+            ">Reset Admin Credentials</button>
+            </div>
+
+            <!-- Inline error message for admin reset -->
+            <p id="afGeneralErr"
+                style="color:#DC2626;font-size:20px;font-weight:700;margin-top:16px;display:none;text-align:center;">
+            </p>
+
+            <!-- Success message -->
+            <p id="afSuccess"
+                style="color:#15803d;font-size:20px;font-weight:700;margin-top:16px;display:none;text-align:center;">
+                ✅ Admin credentials updated successfully!
+            </p>
+
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
