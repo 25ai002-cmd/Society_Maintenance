@@ -53,6 +53,8 @@ const pgConfig = {
 
 if (process.env.DATABASE_URL) {
     pgConfig.connectionString = process.env.DATABASE_URL;
+    // Keep this app's tables in its own schema when sharing a Postgres instance
+    pgConfig.options = '-c search_path=society_maintenance,public';
     pgConfig.ssl = {
         rejectUnauthorized: false
     };
@@ -103,7 +105,7 @@ const db = {
             
             // Convert SHOW TABLES to Postgres table list query
             if (finalSql.trim().toUpperCase() === "SHOW TABLES") {
-                finalSql = "SELECT table_name FROM information_schema.tables WHERE table_schema = 'public'";
+                finalSql = "SELECT table_name FROM information_schema.tables WHERE table_schema = current_schema()";
             }
 
             // Convert RENAME TABLE to Postgres ALTER TABLE RENAME TO
@@ -592,6 +594,9 @@ const renameTable = async (oldName, tempName) => {
 
 const initDB = async () => {
     try {
+        if (process.env.DATABASE_URL) {
+            await db.promise().query("CREATE SCHEMA IF NOT EXISTS society_maintenance");
+        }
         console.log("Checking database schema state...");
         const [tables] = await db.promise().query("SHOW TABLES");
         const tableNames = tables.map(row => Object.values(row)[0]);
