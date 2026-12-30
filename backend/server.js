@@ -237,10 +237,41 @@ app.use("/api", (req, res, next) => {
     next();
 });
 
-// Secure Express headers (Helmet)
+// Secure Express headers (Helmet) on every response.
+// CSP origins: Tailwind Play CDN + cdnjs libraries (xlsx, qrcodejs,
+// html2pdf) in frontend/index.html. The frontend is structural
+// inline-heavy (onclick handlers, inline style attributes, Tailwind
+// Play's in-browser compiler), so script/style need 'unsafe-inline'
+// and scripts 'unsafe-eval'; everything else stays same-origin.
+// QR/preview images are data:/blob:. WhatsApp links are plain
+// navigation (window.open), not a CSP-controlled load.
 app.use(helmet({
-    contentSecurityPolicy: false // Disabled to support loading frontend assets from various third-party CDNs smoothly
+    contentSecurityPolicy: {
+        directives: {
+            defaultSrc: ["'self'"],
+            scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https://cdn.tailwindcss.com", "https://cdnjs.cloudflare.com"],
+            scriptSrcAttr: ["'unsafe-inline'"], // inline onclick handlers throughout index.html
+            styleSrc: ["'self'", "'unsafe-inline'"],
+            imgSrc: ["'self'", "data:", "blob:"],
+            fontSrc: ["'self'", "data:"],
+            connectSrc: ["'self'"],
+            workerSrc: ["'self'", "blob:"],
+            frameSrc: ["'self'", "blob:"],
+            objectSrc: ["'none'"],
+            baseUri: ["'self'"],
+            formAction: ["'self'"],
+            frameAncestors: ["'self'"]
+        }
+    },
+    referrerPolicy: { policy: "strict-origin-when-cross-origin" },
+    frameguard: { action: "sameorigin" },
+    hsts: { maxAge: 31536000, includeSubDomains: true },
+    noSniff: true
 }));
+app.use((req, res, next) => {
+    res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+    next();
+});
 
 // Restrict CORS origins in production
 const allowedOrigins = process.env.ALLOWED_ORIGINS 
