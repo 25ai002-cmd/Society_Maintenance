@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /api-docs
+
+Sitemap: https://society-maintenance-z5es.onrender.com/sitemap.xml
